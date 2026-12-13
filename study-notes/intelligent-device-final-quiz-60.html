@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인텔리전스 디바이스 기말 예상문제 60</title>
+<style>
+:root{--ink:#17233c;--muted:#5a6a80;--blue:#20508f;--navy:#15325c;--line:#d4ddea;--soft:#f6f9fd;--green:#15795f;--red:#b23b3b;}
+*{box-sizing:border-box;}
+body{margin:0;background:#e9eef4;color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic",Arial,sans-serif;font-size:10.8pt;line-height:1.65;}
+main{width:min(900px,calc(100% - 28px));margin:26px auto 60px;background:#fff;padding:48px 52px 64px;box-shadow:0 12px 36px rgba(20,40,70,.13);}
+h1{font-size:23pt;letter-spacing:-1px;margin:0 0 4px;color:var(--navy);}
+.sub{color:var(--muted);margin:0 0 6px;}
+h2{margin:34px 0 4px;font-size:15pt;color:var(--navy);border-bottom:3px solid var(--navy);padding-bottom:6px;}
+.tag{display:inline-block;font-size:8.5pt;font-weight:800;padding:2px 9px;border-radius:20px;margin-left:6px;vertical-align:middle;}
+.single{background:#e7f0fb;color:#1c4c86;}
+.multi{background:#fdeede;color:#9a5410;}
+.q{margin:20px 0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;break-inside:avoid;}
+.q .qt{font-weight:700;margin-bottom:8px;}
+.q ol{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:opt;}
+.q ol li{counter-increment:opt;margin:4px 0;padding-left:30px;position:relative;}
+.q ol li::before{content:counter(opt);position:absolute;left:0;top:0;width:21px;height:21px;border:1.3px solid #9fb2cc;border-radius:50%;text-align:center;font-size:8.6pt;line-height:20px;color:#3a567e;font-weight:700;}
+.ans{margin-top:10px;padding:10px 13px;background:#f1faf6;border-left:4px solid var(--green);border-radius:0 7px 7px 0;font-size:9.6pt;}
+.ans b{color:var(--green);}
+.notice{margin:14px 0;padding:13px 16px;background:#fff7ee;border-left:4px solid #b8611a;border-radius:0 7px 7px 0;font-size:9.8pt;}
+.toc{margin:16px 0;padding:14px 20px;background:var(--soft);border:1px solid var(--line);border-radius:8px;font-size:9.8pt;}
+@media print{@page{size:A4;margin:14mm 13mm;}body{background:#fff;font-size:9.6pt;}main{width:auto;margin:0;padding:0;box-shadow:none;}.q{break-inside:avoid;}}
+.key-only{display:none;}
+</style>
+</head>
+<body>
+<main>
+<h1>인텔리전스 디바이스 — 기말 예상문제 60</h1>
+<p class="sub">시험범위: 9주차(MicroLED/OLED) ~ 마지막 주차. 단일정답 45문항 + 모두고르기 15문항</p>
+<div class="notice"><b>유형 안내.</b> <span class="tag single">단일</span> = 가장 알맞은 것 하나를 고르시오. <span class="tag multi">모두</span> = 옳은 것을 모두 고르시오(2개 이상일 수 있음). 각 문제 아래 정답·해설이 있으니, 먼저 가리고 풀어본 뒤 확인하세요.</div>
+<div class="toc"><b>구성</b> · 1장 MicroLED/OLED(Q1–9) · 2장 Flexible/Foldable(Q10–18) · 3장 NED(Q19–28) · 4장 Optical Engine(Q29–36) · 5장 Eye Tracking(Q37–45) · 6장 LiDAR(Q46–53) · 7장 Light Field(Q54–59) · 8장 종합(Q60)</div>
+
+<!-- 내용은 아래에서 append -->
+
+<h2>1장 · MicroLED / OLED / QD-OLED</h2>
+
+<div class="q"><div class="qt">Q1. <span class="tag single">단일</span> 다음 중 '자발광(self-emissive)' 디스플레이가 아닌 것은?</div>
+<ol><li>OLED</li><li>MicroLED</li><li>QD-OLED</li><li>LCD</li><li>OLED-on-Si</li></ol>
+<div class="ans"><b>정답 4</b> — LCD는 백라이트 + 광변조 방식의 비자발광이다. 나머지는 모두 픽셀이 직접 빛을 낸다.</div></div>
+
+<div class="q"><div class="qt">Q2. <span class="tag single">단일</span> LED 발광에서 방출 광자의 색(파장)을 1차적으로 결정하는 것은?</div>
+<ol><li>구동 전류의 크기</li><li>반도체의 밴드갭 에너지(E_g)</li><li>전극의 종류</li><li>픽셀의 크기</li><li>backplane의 종류</li></ol>
+<div class="ans"><b>정답 2</b> — E ≈ hc/λ ≈ E_g. 밴드갭이 클수록 광자 에너지가 커 파장이 짧아진다(파란색 쪽).</div></div>
+
+<div class="q"><div class="qt">Q3. <span class="tag single">단일</span> 밴드갭이 더 큰 LED 재료에서 방출되는 빛에 대한 설명으로 옳은 것은?</div>
+<ol><li>파장이 길고 빨간색에 가깝다</li><li>파장이 짧고 파란색에 가깝다</li><li>광자 에너지가 작다</li><li>파장과 밴드갭은 무관하다</li><li>항상 적외선이 된다</li></ol>
+<div class="ans"><b>정답 2</b> — 밴드갭↑ → 광자 에너지↑ → 파장↓(파란색). 청·녹은 InGaN/GaN, 적색은 AlInGaP.</div></div>
+
+<div class="q"><div class="qt">Q4. <span class="tag single">단일</span> 효율 지표에 대한 설명으로 옳은 것은?</div>
+<ol><li>WPE는 항상 EQE보다 크다</li><li>IQE는 전기 입력 대비 광 출력이다</li><li>EQE는 광추출 효율을 포함한 외부 방출 효율이다</li><li>IQE가 높으면 EQE는 반드시 높다</li><li>WPE는 내부 재결합 효율만을 뜻한다</li></ol>
+<div class="ans"><b>정답 3</b> — EQE = IQE × 광추출. WPE(전력 대비 광출력) ≤ EQE이고, IQE가 높아도 광추출이 나쁘면 EQE는 낮다.</div></div>
+
+<div class="q"><div class="qt">Q5. <span class="tag single">단일</span> MicroLED에서 픽셀을 작게 만들수록 효율이 떨어지는 주된 이유는?</div>
+<ol><li>밴드갭이 변하기 때문</li><li>표면/부피 비가 커져 측벽 비방사 재결합 손실이 커지기 때문</li><li>파장이 길어지기 때문</li><li>backplane이 느려지기 때문</li><li>전압이 높아지기 때문</li></ol>
+<div class="ans"><b>정답 2</b> — 소형화하면 표면 비중↑ → 측벽 손상·비방사 재결합↑. 그래서 측벽 passivation이 필요하다.</div></div>
+
+<div class="q"><div class="qt">Q6. <span class="tag single">단일</span> Mass Transfer가 MicroLED의 핵심 난제인 이유로 가장 알맞은 것은?</div>
+<ol><li>유기물이 수분에 약하기 때문</li><li>수백만~수천만 개 소자를 정밀 전사해야 해 작은 불량률도 다수 불량 픽셀이 되기 때문</li><li>백라이트 정렬이 어렵기 때문</li><li>편광판 손실이 크기 때문</li><li>액정 응답속도가 느리기 때문</li></ol>
+<div class="ans"><b>정답 2</b> — 4K RGB ≈ 2,488만 소자. 제조비용 ≈ 정렬 정밀도 × 처리량 × 수율.</div></div>
+
+<div class="q"><div class="qt">Q7. <span class="tag single">단일</span> 픽셀 피치 p = 10 μm일 때 PPI는? (PPI = 25,400 / p)</div>
+<ol><li>254</li><li>1,270</li><li>2,540</li><li>5,080</li><li>25,400</li></ol>
+<div class="ans"><b>정답 3</b> — 25,400 / 10 = 2,540 PPI.</div></div>
+
+<div class="q"><div class="qt">Q8. <span class="tag multi">모두</span> 풀컬러 구현 전략 중 'Color conversion(색변환)' 방식에 해당하는 설명을 모두 고르시오.</div>
+<ol><li>청색/UV LED + QD 또는 형광체를 이용한다</li><li>공통 청색 광원을 활용할 수 있다</li><li>변환 손실·광 누설·pixel crosstalk가 생길 수 있다</li><li>적·녹·청 칩을 각각 집적해 직접 발광시킨다</li><li>색변환이 전혀 없어 변환 손실이 0이다</li></ol>
+<div class="ans"><b>정답 1, 2, 3</b> — 4·5는 RGB chips(직접 발광) 방식의 설명이다.</div></div>
+
+<div class="q"><div class="qt">Q9. <span class="tag multi">모두</span> MicroLED의 장점으로 옳은 것을 모두 고르시오.</div>
+<ol><li>높은 휘도 잠재력</li><li>빠른 응답</li><li>긴 수명 가능성</li><li>수분·산소에 매우 취약해 봉지(encapsulation)가 필수</li><li>백라이트가 반드시 필요하다</li></ol>
+<div class="ans"><b>정답 1, 2, 3</b> — 4는 OLED의 특성, 5는 LCD의 특성이다. MicroLED는 무기 자발광이라 봉지 요구가 작고 백라이트가 없다.</div></div>
+
+<h2>2장 · Flexible · Foldable · Stretchable · Transparent</h2>
+
+<div class="q"><div class="qt">Q10. <span class="tag single">단일</span> 굽힘 변형에서 표면 변형률 식으로 옳은 것은?</div>
+<ol><li>ε_surface ≈ 2R / t</li><li>ε_surface ≈ t / (2R)</li><li>ε_surface ≈ t · R</li><li>ε_surface ≈ R / t</li><li>ε_surface ≈ 2t · R</li></ol>
+<div class="ans"><b>정답 2</b> — ε(y) ≈ y/R, 표면에서 ε_surface ≈ t/(2R).</div></div>
+
+<div class="q"><div class="qt">Q11. <span class="tag single">단일</span> 두께 t = 100 μm 필름을 반경 R = 2 mm로 굽히면 표면 변형률은?</div>
+<ol><li>0.25%</li><li>0.5%</li><li>1.0%</li><li>2.5%</li><li>5.0%</li></ol>
+<div class="ans"><b>정답 4</b> — 0.10 mm / (2×2 mm) = 0.025 = 2.5%.</div></div>
+
+<div class="q"><div class="qt">Q12. <span class="tag single">단일</span> 허용 변형률 ε_allow = 0.5%, 두께 t = 80 μm일 때 최소 굽힘 반경 R_min은?</div>
+<ol><li>2 mm</li><li>4 mm</li><li>8 mm</li><li>16 mm</li><li>40 mm</li></ol>
+<div class="ans"><b>정답 3</b> — R_min ≈ t/(2·ε_allow) = 0.08 mm / 0.01 = 8 mm.</div></div>
+
+<div class="q"><div class="qt">Q13. <span class="tag single">단일</span> 중립면(neutral plane) 설계의 목적으로 가장 알맞은 것은?</div>
+<ol><li>발광 효율을 높이기 위해</li><li>취약한 층(TFT·무기 barrier)을 변형이 작은 위치에 두어 보호하기 위해</li><li>투과율을 높이기 위해</li><li>색변환 손실을 줄이기 위해</li><li>백라이트를 제거하기 위해</li></ol>
+<div class="ans"><b>정답 2</b> — 중립면은 인장·압축 변형률이 0인 위치. 취약층을 그 근처에 배치하면 strain이 최소화된다.</div></div>
+
+<div class="q"><div class="qt">Q14. <span class="tag single">단일</span> TFE(Thin Film Encapsulation)의 핵심 역할은?</div>
+<ol><li>터치 입력 감지</li><li>수분·산소 차단(barrier)</li><li>외부 충격 차단</li><li>층간 접착</li><li>편광 제어</li></ol>
+<div class="ans"><b>정답 2</b> — TFE는 무기 barrier + 유기 planarization으로 수분·산소를 막는다. 충격 차단은 cover window, 접착은 OCA.</div></div>
+
+<div class="q"><div class="qt">Q15. <span class="tag single">단일</span> Island–Bridge 구조에서 면내 변형을 흡수하는 요소는?</div>
+<ol><li>Rigid island(픽셀 섬)</li><li>Serpentine bridge(S자 배선)</li><li>Cover window</li><li>TFE 무기막</li><li>편광판</li></ol>
+<div class="ans"><b>정답 2</b> — 단단한 섬은 그대로 두고, S자 bridge가 펴지며 인장을 흡수한다.</div></div>
+
+<div class="q"><div class="qt">Q16. <span class="tag single">단일</span> 투명 디스플레이의 대비 모델 C ≈ (L_bg + L_on)/(L_bg + L_off)에서, 배경 휘도 L_bg가 커질 때 표시 대비는?</div>
+<ol><li>무한대로 커진다</li><li>1에 가까워진다(대비 저하)</li><li>변하지 않는다</li><li>음수가 된다</li><li>L_on에 비례해 커진다</li></ol>
+<div class="ans"><b>정답 2</b> — 분자·분모에 L_bg가 공통으로 커지면 비율이 1로 수렴 → 밝은 배경에서 영상이 안 보인다.</div></div>
+
+<div class="q"><div class="qt">Q17. <span class="tag multi">모두</span> Foldable 디스플레이의 고장 모드로 옳은 것을 모두 고르시오.</div>
+<ol><li>Crack (무기막·전극·UTG 균열)</li><li>Delamination (층간 박리)</li><li>Crease (영구 곡률 자국)</li><li>밴드갭 증가</li><li>Mura / pixel failure</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 5</b> — 밴드갭 증가는 LED 발광 색과 관련된 개념으로 foldable 고장 모드가 아니다.</div></div>
+
+<div class="q"><div class="qt">Q18. <span class="tag multi">모두</span> Stretchable 디스플레이가 Foldable보다 어려운 이유로 옳은 것을 모두 고르시오.</div>
+<ol><li>인장 시 면적과 픽셀 간격 자체가 변한다</li><li>반도체·무기 barrier가 큰 인장을 견디기 어렵다</li><li>전극 단선 방지와 fill factor 유지가 충돌한다</li><li>굽힘보다 변형이 항상 작다</li><li>늘리면 선밀도(PPI)가 떨어질 수 있다</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 5</b> — 4는 틀림. 인장 변형은 굽힘보다 다루기 더 까다롭다.</div></div>
+
+<h2>3장 · Near-Eye Display (NED)</h2>
+
+<div class="q"><div class="qt">Q19. <span class="tag single">단일</span> AR(optical see-through)와 VR(immersive)의 구조적 차이로 옳은 것은?</div>
+<ol><li>AR은 외부 광경을 차단한다</li><li>VR은 combiner로 현실에 영상을 중첩한다</li><li>AR은 실세계 광을 투과시키고 combiner로 가상 영상을 중첩한다</li><li>VR은 see-through가 필수다</li><li>둘 다 외부 광을 투과시킨다</li></ol>
+<div class="ans"><b>정답 3</b> — AR = see-through + combiner, VR = 외부 차단 + eyepiece 중심 몰입.</div></div>
+
+<div class="q"><div class="qt">Q20. <span class="tag single">단일</span> Waveguide AR에서 빛을 기판 내부에 가두어 전달하는 핵심 원리는?</div>
+<ol><li>굴절(refraction)</li><li>전반사(TIR, Total Internal Reflection)</li><li>편광 흡수</li><li>형광 변환</li><li>산란(scattering)</li></ol>
+<div class="ans"><b>정답 2</b> — in-coupler로 넣은 빛을 TIR로 전달하고 out-coupler/EPE로 눈에 내보낸다.</div></div>
+
+<div class="q"><div class="qt">Q21. <span class="tag single">단일</span> n₁ = 1.8, n₂ = 1.0일 때 임계각 θ_c = asin(n₂/n₁)는 약 몇 도인가?</div>
+<ol><li>약 11.5°</li><li>약 22.0°</li><li>약 33.7°</li><li>약 45.0°</li><li>약 56.3°</li></ol>
+<div class="ans"><b>정답 3</b> — asin(1.0/1.8) = asin(0.556) ≈ 33.7°. 입사각이 이보다 커야 TIR.</div></div>
+
+<div class="q"><div class="qt">Q22. <span class="tag single">단일</span> EPE(Exit Pupil Expansion)의 목적은?</div>
+<ol><li>FoV를 0으로 만든다</li><li>하나의 입력 동공을 여러 출사 위치로 복제해 eyebox를 넓힌다</li><li>색수차를 늘린다</li><li>디스플레이 해상도를 높인다</li><li>배터리 용량을 늘린다</li></ol>
+<div class="ans"><b>정답 2</b> — pupil replication으로 눈 위치 허용 범위(eyebox)를 넓힌다.</div></div>
+
+<div class="q"><div class="qt">Q23. <span class="tag single">단일</span> VR Pancake 광학이 모듈 두께를 줄이는 원리는?</div>
+<ol><li>백라이트를 제거해서</li><li>편광과 half mirror로 광경로를 접어서(folded path)</li><li>픽셀을 작게 만들어서</li><li>TIR로 빛을 가두어서</li><li>색변환층을 추가해서</li></ol>
+<div class="ans"><b>정답 2</b> — 선/원편광과 half mirror로 빛을 여러 번 왕복시켜 짧은 공간에 긴 광경로를 넣는다. 대신 광손실이 크다.</div></div>
+
+<div class="q"><div class="qt">Q24. <span class="tag single">단일</span> FoV ≈ 2·tan⁻¹(W/2f)에서 W = 12 mm, f = 20 mm일 때 FoV는 약 얼마인가?</div>
+<ol><li>약 16.7°</li><li>약 33.4°</li><li>약 48.0°</li><li>약 60.0°</li><li>약 90.0°</li></ol>
+<div class="ans"><b>정답 2</b> — tan⁻¹(12/40) = tan⁻¹(0.3) ≈ 16.7°, ×2 = 33.4°.</div></div>
+
+<div class="q"><div class="qt">Q25. <span class="tag single">단일</span> 수평 1920 px, 수평 FoV 40°일 때 PPD(≈ N_h/FoV_h)는?</div>
+<ol><li>24</li><li>36</li><li>48</li><li>64</li><li>96</li></ol>
+<div class="ans"><b>정답 3</b> — 1920 / 40 = 48 PPD.</div></div>
+
+<div class="q"><div class="qt">Q26. <span class="tag single">단일</span> 같은 픽셀 수에서 FoV를 넓힐 때 평균 PPD는 어떻게 되는가?</div>
+<ol><li>증가한다</li><li>감소한다</li><li>변하지 않는다</li><li>먼저 증가 후 감소</li><li>eyebox에만 영향을 준다</li></ol>
+<div class="ans"><b>정답 2</b> — 1920 px 기준 30°=64 PPD, 60°=32 PPD, 90°=21.3 PPD. FoV↑ → 평균 PPD↓(선명도 저하).</div></div>
+
+<div class="q"><div class="qt">Q27. <span class="tag multi">모두</span> AR combiner 방식과 그 특징의 연결로 옳은 것을 모두 고르시오.</div>
+<ol><li>Birdbath — 곡면 반사경 + beam splitter, 전면부가 두꺼워지기 쉬움</li><li>Waveguide — TIR + coupler, 안경형 얇은 폼팩터</li><li>Freeform/Prism — 설계 자유도 높으나 제조·수차 부담</li><li>Pancake — AR see-through의 표준 결합기</li><li>Waveguide — 광효율·색균일도가 과제</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 5</b> — Pancake는 VR(몰입형)의 접힌 광학이지 AR combiner가 아니다.</div></div>
+
+<div class="q"><div class="qt">Q28. <span class="tag multi">모두</span> 고정 초점 NED에서 발생하는 품질·인지 이슈로 옳은 것을 모두 고르시오.</div>
+<ol><li>Vergence–Accommodation Conflict(VAC)</li><li>Ghost(의도치 않은 반사 이미지)</li><li>동공 위치에 따른 color shift·non-uniformity</li><li>밴드갭 감소</li><li>MTF 저하에 따른 대비 손실</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 5</b> — 밴드갭 감소는 발광 소자 개념이지 NED 광학 이슈가 아니다.</div></div>
+
+<h2>4장 · AR Optical Engine & Holographic</h2>
+
+<div class="q"><div class="qt">Q29. <span class="tag single">단일</span> AR 광학엔진에서 'Scanning' 방식(LBS)에 해당하는 것은?</div>
+<ol><li>MicroLED 패널이 화소로 직접 영상 생성</li><li>LCoS가 입사광을 화소별 변조</li><li>MEMS mirror로 RGB laser를 X/Y 방향 주사</li><li>OLEDoS 자발광 패널</li><li>QD 색변환</li></ol>
+<div class="ans"><b>정답 3</b> — LBS는 RGB laser를 변조 후 MEMS/beam deflector로 시간순 주사. speckle·안전·균일도가 관건.</div></div>
+
+<div class="q"><div class="qt">Q30. <span class="tag single">단일</span> LCoS 광학엔진의 특징으로 옳은 것은?</div>
+<ol><li>자발광이라 별도 조명이 필요 없다</li><li>반사형 광변조로 별도 조명과 PBS(편광빔분할기)가 필요하다</li><li>laser 주사 방식이다</li><li>색변환층이 필수다</li><li>backplane이 없다</li></ol>
+<div class="ans"><b>정답 2</b> — LCoS는 CMOS backplane + LC + 반사 전극. 편광 광학과 PBS를 쓰며 phase-only SLM으로 CGH 구동도 가능.</div></div>
+
+<div class="q"><div class="qt">Q31. <span class="tag single">단일</span> CGH(Computer-Generated Hologram)에서 phase-only SLM이 직접 제어하는 것과, 최종적으로 눈이 보는 것은?</div>
+<ol><li>진폭을 제어하고, 눈은 위상을 본다</li><li>위상 φ를 제어하고, 전파·간섭 후 강도 I ∝ |E|²가 형성된다</li><li>파장을 제어하고, 눈은 편광을 본다</li><li>밴드갭을 제어하고, 눈은 색을 본다</li><li>아무것도 제어하지 않는다</li></ol>
+<div class="ans"><b>정답 2</b> — E = A·exp(iφ). 위상을 공간적으로 제어하면 전파 후 간섭으로 원하는 강도(밝기) 패턴이 생긴다.</div></div>
+
+<div class="q"><div class="qt">Q32. <span class="tag single">단일</span> SLM 최대 회절각 sin θ_max ≈ λ/(2p)에서 pixel pitch p가 작아지면?</div>
+<ol><li>회절각이 작아진다</li><li>회절각이 커진다</li><li>회절각은 변하지 않는다</li><li>파장이 커진다</li><li>eyebox가 항상 커진다</li></ol>
+<div class="ans"><b>정답 2</b> — p↓ → θ_max↑. 단, 전체 회절각을 FoV에 쓰면 eyebox 여유가 줄어드는 trade-off.</div></div>
+
+<div class="q"><div class="qt">Q33. <span class="tag single">단일</span> λ = 532 nm, p = 4 μm일 때 한쪽 최대 회절각 θ_max는 약?</div>
+<ol><li>약 1.9°</li><li>약 3.8°</li><li>약 7.6°</li><li>약 15°</li><li>약 30°</li></ol>
+<div class="ans"><b>정답 2</b> — sin θ ≈ 0.532/(2×4) = 0.0665 → θ ≈ 3.81°. (양쪽 합은 약 7.6°)</div></div>
+
+<div class="q"><div class="qt">Q34. <span class="tag single">단일</span> 엔진 75% × coupling 40% × waveguide 20%일 때 전체 광효율은?</div>
+<ol><li>약 45%</li><li>약 28%</li><li>약 15%</li><li>약 6%</li><li>약 1%</li></ol>
+<div class="ans"><b>정답 4</b> — 0.75 × 0.40 × 0.20 = 0.06 = 6%. 단계별 효율은 곱해지므로 급격히 낮아진다.</div></div>
+
+<div class="q"><div class="qt">Q35. <span class="tag multi">모두</span> Eyebox를 넓히는 방식에 대한 설명으로 옳은 것을 모두 고르시오.</div>
+<ol><li>Passive pupil replication — 복수 출사 동공을 동시에 생성, 밝기는 분산됨</li><li>Active pupil steering — 시선 위치에 따라 pupil을 이동, tracking 속도·동기화 필요</li><li>Maxwellian view — 동공 근방 작은 영역에 집속, 초점 허용 범위는 넓으나 eyebox는 작음</li><li>pixel pitch를 키우면 자동으로 eyebox가 커진다</li><li>Active steering은 광량을 집중시킬 수 있다</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 5</b> — 4는 틀림. pitch가 작을수록 회절각이 커지는 것이며, pitch를 키운다고 eyebox가 자동으로 커지지 않는다.</div></div>
+
+<div class="q"><div class="qt">Q36. <span class="tag multi">모두</span> 홀로그래픽/빔스티어링 시스템의 실제 오차·artifact로 옳은 것을 모두 고르시오.</div>
+<ol><li>Speckle</li><li>Zero-order / twin-image</li><li>RGB 파장별 조향·결합 변동</li><li>Pupil tracking latency</li><li>밴드갭 드리프트</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 4</b> — 5는 발광 소자 개념으로 무관. 회절각은 파장 의존(sin θ ∝ λ)이라 RGB 차이가 생긴다.</div></div>
+
+<h2>5장 · Eye Tracking & Sensor Fusion</h2>
+
+<div class="q"><div class="qt">Q37. <span class="tag single">단일</span> PCCR 방식에서 시선 추정의 핵심 특징량은?</div>
+<ol><li>동공 지름 자체</li><li>동공 중심(P)과 각막 반사점(glint, G)의 상대 벡터 Δ = P − G</li><li>눈꺼풀의 두께</li><li>홍채 색상</li><li>각막 곡률 반경만</li></ol>
+<div class="ans"><b>정답 2</b> — 눈이 돌면 P는 크게 움직이고 glint는 비교적 안정적 기준점 → Δ = P − G가 gaze 추정의 핵심.</div></div>
+
+<div class="q"><div class="qt">Q38. <span class="tag single">단일</span> Eye tracker에서 눈을 비추는 데 주로 쓰는 광원은?</div>
+<ol><li>자외선(UV) LED</li><li>Near-IR(근적외선) LED</li><li>백색 LED</li><li>청색 laser</li><li>적색 형광체</li></ol>
+<div class="ans"><b>정답 2</b> — NIR LED로 눈을 비추면 각막 glint가 생기고 IR camera가 동공·glint를 촬영한다(사용자 눈부심 없음).</div></div>
+
+<div class="q"><div class="qt">Q39. <span class="tag single">단일</span> 영상에서 pupil 경계를 안정적으로 구하기 위해 흔히 사용하는 방법은?</div>
+<ol><li>Ellipse(타원) fitting</li><li>Fourier 변환</li><li>FFT 필터링만</li><li>Kalman gain 계산</li><li>밴드갭 보정</li></ol>
+<div class="ans"><b>정답 1</b> — thresholding/edge로 pupil 영역을 분리한 뒤 ellipse fitting으로 center·diameter를 얻는다.</div></div>
+
+<div class="q"><div class="qt">Q40. <span class="tag multi">모두</span> 아이트래킹이 측정하는 안구 운동·신호에 대한 설명으로 옳은 것을 모두 고르시오.</div>
+<ol><li>Fixation — 시선이 비교적 안정적으로 머무는 구간</li><li>Saccade — 고정점 사이의 빠른 도약, 이동 중 시각 정보 감소</li><li>Smooth pursuit — 움직이는 대상을 따라가는 연속 운동</li><li>Pupil size — 조도뿐 아니라 인지 부하·각성도와도 연관</li><li>Blink는 안구 운동이 아니므로 추적 품질과 전혀 무관하다</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 4</b> — 5는 틀림. Blink(눈 깜빡임)는 피로·주의·추적 품질과 연관되며 추적 실패 요인이 되기도 한다.</div></div>
+
+<div class="q"><div class="qt">Q41. <span class="tag single">단일</span> IMU 단독으로 6DoF 절대 위치를 안정적으로 얻기 어려운 이유는?</div>
+<ol><li>IMU는 빛을 측정하기 때문</li><li>가속도·각속도 적분 시 bias가 누적되어 drift가 커지기 때문</li><li>IMU는 절대 위치만 측정하기 때문</li><li>IMU는 카메라보다 느리기 때문</li><li>IMU는 편광에 민감하기 때문</li></ol>
+<div class="ans"><b>정답 2</b> — 적분 drift 때문에 vision/SLAM 같은 절대 기준과 융합해야 한다.</div></div>
+
+<div class="q"><div class="qt">Q42. <span class="tag single">단일</span> Motion-to-photon latency에 포함되지 않는 것은?</div>
+<ol><li>Sensor exposure / readout</li><li>Feature extraction + pose fusion</li><li>Rendering + display scanout</li><li>빔스티어링 장치의 응답 시간</li><li>디스플레이 패널의 밴드갭 에너지</li></ol>
+<div class="ans"><b>정답 5</b> — latency는 획득→처리→융합→렌더링→표시→광학 응답의 합. 밴드갭은 지연과 무관.</div></div>
+
+<div class="q"><div class="qt">Q43. <span class="tag single">단일</span> Foveated rendering이 계산량을 줄이는 원리는?</div>
+<ol><li>전체 화면을 저해상도로 렌더링</li><li>gaze point 주변(중심시)만 고해상도, 주변시는 저해상도로 렌더링</li><li>프레임 수를 늘림</li><li>픽셀을 더 크게 만듦</li><li>편광을 제거함</li></ol>
+<div class="ans"><b>정답 2</b> — 망막 중심와만 고해상도에 민감하므로 시선 주변만 고해상도. 단, eye tracking latency가 충분히 낮아야 한다.</div></div>
+
+<div class="q"><div class="qt">Q44. <span class="tag multi">모두</span> 센서 융합(IMU + Vision/SLAM)에 대한 설명으로 옳은 것을 모두 고르시오.</div>
+<ol><li>IMU는 빠른 변화에 강하지만 장시간 drift가 있다</li><li>Vision/SLAM은 느리지만 절대 위치 기준을 제공한다</li><li>Complementary filter는 빠른 예측 + 저주파 보정을 결합한다</li><li>EKF는 Predict–Update 구조로 동작한다</li><li>시간 동기화 오류는 융합 정확도에 영향을 주지 않는다</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 4</b> — 5는 틀림. timestamp 동기화 오류는 좋은 필터도 망가뜨린다.</div></div>
+
+<div class="q"><div class="qt">Q45. <span class="tag multi">모두</span> Eye tracking 추적 실패(저신뢰)를 유발할 수 있는 요인을 모두 고르시오.</div>
+<ol><li>Blink(눈 깜빡임)</li><li>속눈썹 가림</li><li>안경테·렌즈 반사</li><li>HMD 착용 위치 변화(slippage)</li><li>강한 외부광/직사광선</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 4, 5</b> — 모두 추적 실패·오차 요인이다. 이때 head-gaze 등 fallback 경로가 필요하다.</div></div>
+
+<h2>6장 · LiDAR와 Depth Sensing</h2>
+
+<div class="q"><div class="qt">Q46. <span class="tag single">단일</span> 'Passive(광원 없음)' depth sensing에 해당하는 것은?</div>
+<ol><li>Structured light</li><li>iToF (AMCW)</li><li>Pulsed LiDAR (dToF)</li><li>Stereo</li><li>FMCW</li></ol>
+<div class="ans"><b>정답 4</b> — Stereo·Light field·Focus는 passive. Structured light·ToF·FMCW는 active(광원 사용).</div></div>
+
+<div class="q"><div class="qt">Q47. <span class="tag single">단일</span> dToF(Direct ToF)가 거리를 구하는 기본식은?</div>
+<ol><li>d = c·Δt</li><li>d = c·Δt / 2</li><li>d = 2c·Δt</li><li>d = c / Δt</li><li>d = Δt / c</li></ol>
+<div class="ans"><b>정답 2</b> — 빛이 왕복하므로 d = c·Δt/2. 짧은 pulse의 도착 시간차를 직접 측정.</div></div>
+
+<div class="q"><div class="qt">Q48. <span class="tag single">단일</span> iToF(Indirect ToF, AMCW)의 측정 원리는?</div>
+<ol><li>pulse의 도착 시간을 직접 측정</li><li>변조된 연속광과 반사광의 위상차를 측정</li><li>삼각측량으로 disparity를 계산</li><li>편광 상태를 분석</li><li>형광 수명을 측정</li></ol>
+<div class="ans"><b>정답 2</b> — iToF는 AMCW로 위상차 φ를 측정해 거리를 간접 추정. 먼 거리에서 phase wrapping 주의.</div></div>
+
+<div class="q"><div class="qt">Q49. <span class="tag single">단일</span> 다음 검출기를 gain(증폭)이 큰 순서대로 바르게 나열한 것은?</div>
+<ol><li>PD &gt; APD &gt; SPAD</li><li>SPAD &gt; APD &gt; PD</li><li>APD &gt; SPAD &gt; PD</li><li>PD &gt; SPAD &gt; APD</li><li>SPAD = APD = PD</li></ol>
+<div class="ans"><b>정답 2</b> — SPAD(~10⁶) &gt; APD(10~1000) &gt; PD(&lt;1). SPAD는 단일 광자 검출(Geiger mode).</div></div>
+
+<div class="q"><div class="qt">Q50. <span class="tag single">단일</span> 스캔 없이 flood illumination으로 장면 전체를 한 번에 비추는 LiDAR 방식은?</div>
+<ol><li>2D raster scan</li><li>1D line scan</li><li>Flash LiDAR</li><li>FMCW interferometry</li><li>Structured light</li></ol>
+<div class="ans"><b>정답 3</b> — Flash LiDAR는 전 영역을 동시에 비추고 2D 배열 검출기로 받는다.</div></div>
+
+<div class="q"><div class="qt">Q51. <span class="tag single">단일</span> Apple iPad Pro LiDAR의 송신(Tx) 구성으로 알맞은 것은?</div>
+<ol><li>백색 LED + 편광판</li><li>VCSEL + DOE(Diffractive Optics Element)</li><li>OLED + QWP</li><li>텅스텐 램프 + 렌즈</li><li>형광체 + barrier</li></ol>
+<div class="ans"><b>정답 2</b> — VCSEL로 빛을 쏘고 DOE로 점 패턴으로 분기. 수신은 SPAD 기반 dToF.</div></div>
+
+<div class="q"><div class="qt">Q52. <span class="tag multi">모두</span> SPAD의 비이상성(잡음·한계)으로 옳은 것을 모두 고르시오.</div>
+<ol><li>DCR (Dark Count Rate)</li><li>Afterpulse (여진)</li><li>Optical crosstalk</li><li>Dead time / hold-off</li><li>gain이 1보다 작아 증폭이 안 됨</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 4</b> — 5는 틀림. SPAD의 gain은 약 10⁶로 매우 크다(단일 광자 검출). afterpulse는 hold-off로 줄이나 dead time이 늘어난다.</div></div>
+
+<div class="q"><div class="qt">Q53. <span class="tag multi">모두</span> 삼각측량(triangulation) 기반 depth sensing에 해당하는 것을 모두 고르시오.</div>
+<ol><li>Stereo camera</li><li>Structured light</li><li>dToF LiDAR</li><li>iToF (AMCW)</li><li>Correspondence problem과 관련이 있다</li></ol>
+<div class="ans"><b>정답 1, 2, 5</b> — Stereo/Structured light는 삼각측량(대응점 찾기). dToF·iToF는 비행시간(시간/위상) 기반이다.</div></div>
+
+<h2>7장 · Stereo → Light Field 3D 디스플레이</h2>
+
+<div class="q"><div class="qt">Q54. <span class="tag single">단일</span> Binocular(양안) 깊이 단서에 해당하는 것은?</div>
+<ol><li>원근(perspective)</li><li>가림(occlusion)</li><li>좌·우 눈 영상의 차이(disparity)</li><li>그림자</li><li>물체의 크기</li></ol>
+<div class="ans"><b>정답 3</b> — 원근·가림·그림자·크기는 monocular(단안) 단서. disparity가 대표적 binocular 단서.</div></div>
+
+<div class="q"><div class="qt">Q55. <span class="tag single">단일</span> stereo 깊이식 Z = fB/d에서 f=800 px, B=0.06 m, d=24 px일 때 거리 Z는?</div>
+<ol><li>0.5 m</li><li>1 m</li><li>2 m</li><li>4 m</li><li>8 m</li></ol>
+<div class="ans"><b>정답 3</b> — Z = 800 × 0.06 / 24 = 48/24 = 2 m. disparity가 작을수록 더 먼 물체.</div></div>
+
+<div class="q"><div class="qt">Q56. <span class="tag single">단일</span> 화면 '앞'에 떠 보이는 가상 물체를 만드는 disparity는?</div>
+<ol><li>Zero disparity</li><li>Crossed disparity</li><li>Uncrossed disparity</li><li>Negative focal length</li><li>Infinite disparity</li></ol>
+<div class="ans"><b>정답 2</b> — Crossed = 화면 앞, Uncrossed = 화면 뒤, Zero = 화면 면.</div></div>
+
+<div class="q"><div class="qt">Q57. <span class="tag single">단일</span> 무안경식(autostereoscopic)에서 슬릿으로 불필요한 방향의 빛을 '차단'해 L/R을 나누는 방식은?</div>
+<ol><li>Lenticular lens</li><li>Parallax barrier</li><li>Active shutter</li><li>Anaglyph</li><li>Passive polarization</li></ol>
+<div class="ans"><b>정답 2</b> — Parallax barrier는 차단(개구율↓ 광손실), Lenticular lens는 굴절로 방향 제어(차광 손실 작음).</div></div>
+
+<div class="q"><div class="qt">Q58. <span class="tag single">단일</span> Light field를 나타내는 함수 표현으로 옳은 것은?</div>
+<ol><li>L(x, y) — 위치 2D만</li><li>L(θ, φ) — 방향 2D만</li><li>L(x, y, θ, φ) — 위치 2D + 방향 2D</li><li>L(t) — 시간만</li><li>L(λ) — 파장만</li></ol>
+<div class="ans"><b>정답 3</b> — Light field는 빛을 위치와 방향의 함수로 표현한다. HPO(수평만) vs full parallax(수평·수직).</div></div>
+
+<div class="q"><div class="qt">Q59. <span class="tag multi">모두</span> VAC(Vergence–Accommodation Conflict)와 light field에 대한 설명으로 옳은 것을 모두 고르시오.</div>
+<ol><li>자연 시야에서는 vergence와 accommodation 거리가 대체로 일치한다</li><li>고정 초점 stereo에서는 두 단서가 불일치할 수 있다</li><li>충분히 조밀한 방향 샘플의 light field는 focus cue를 지원해 VAC 완화에 도움이 될 수 있다</li><li>일반 multi-view는 항상 VAC를 완전히 해결한다</li><li>VAC는 피로·불편의 원인이 될 수 있다</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 5</b> — 4는 틀림. 일반 multi-view가 항상 VAC를 해결하지는 않는다.</div></div>
+
+<h2>8장 · 종합 (Vision Pro vs XReal)</h2>
+
+<div class="q"><div class="qt">Q60. <span class="tag multi">모두</span> Vision Pro와 XReal 사례가 주는 시스템 설계 교훈으로 옳은 것을 모두 고르시오.</div>
+<ol><li>센서 수가 많으면 인지(perception)는 좋아지지만 전력·연산이 증가한다</li><li>경량 AR 안경은 크기·착용감·배터리 수명을 우선한다</li><li>시스템 설계는 센서 개수 경쟁이 아니라 최적화 문제다</li><li>고품질 spatial computing에는 멀티모달 센싱이 유리하다</li><li>센서를 많이 달수록 항상 더 좋은 제품이 된다</li></ol>
+<div class="ans"><b>정답 1, 2, 3, 4</b> — 5는 틀림. 무게·전력·발열 제약 때문에 '많을수록 좋다'가 아니라 최적화가 핵심이다.</div></div>
+
+<hr style="margin:34px 0;border:0;border-top:1px solid #d4ddea;">
+<p class="sub" style="text-align:center;">끝. 총 60문항 (단일정답 45 · 모두고르기 15) · 각 장별 핵심 개념·공식·수치 반영</p>
+</main>
+</body>
+</html>
