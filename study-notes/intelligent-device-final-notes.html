@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>인텔리전스 디바이스 기말 학습 노트</title>
+  <style>
+    :root {
+      --ink: #17233c;
+      --muted: #526175;
+      --blue: #2458a6;
+      --sky: #edf5ff;
+      --green: #177960;
+      --orange: #c76513;
+      --purple: #6549a8;
+      --line: #cfd9e6;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #eef2f7;
+      color: var(--ink);
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.62;
+    }
+    main {
+      width: min(1020px, calc(100% - 32px));
+      margin: 28px auto 56px;
+      background: var(--paper);
+      padding: 52px 58px 68px;
+      box-shadow: 0 12px 35px rgba(31, 53, 84, .13);
+    }
+    h1, h2, h3, h4 { line-height: 1.3; margin: 0; }
+    h1 { font-size: 28pt; letter-spacing: -1.8px; }
+    h2 {
+      margin-top: 42px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--blue);
+      font-size: 19pt;
+      letter-spacing: -1px;
+    }
+    h3 { margin-top: 26px; font-size: 13.5pt; color: #163e77; }
+    h4 { margin-top: 17px; font-size: 11.5pt; }
+    p { margin: 9px 0; }
+    ul, ol { margin: 8px 0; padding-left: 22px; }
+    li { margin: 3px 0; }
+    a { color: var(--blue); }
+    .cover {
+      min-height: 300px;
+      padding: 40px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 58%, #f6f1ff 100%);
+    }
+    .eyebrow { color: var(--blue); font-weight: 800; letter-spacing: .08em; font-size: 10pt; }
+    .subtitle { max-width: 720px; margin-top: 14px; color: var(--muted); font-size: 12.5pt; }
+    .meta { margin-top: 28px; color: var(--muted); font-size: 9.5pt; }
+    .notice {
+      margin: 24px 0 8px;
+      padding: 14px 17px;
+      border-left: 4px solid var(--orange);
+      background: #fff9f3;
+      color: #553719;
+    }
+    .toc {
+      margin-top: 26px;
+      padding: 20px 24px;
+      background: #f6f9fd;
+      border: 1px solid var(--line);
+    }
+    .toc h2 { margin: 0 0 9px; padding: 0; border: 0; font-size: 14pt; }
+    .toc ol { columns: 2; column-gap: 44px; margin: 0; }
+    .toc li { break-inside: avoid; }
+    .callout {
+      margin: 15px 0;
+      padding: 15px 18px;
+      background: var(--sky);
+      border-left: 4px solid var(--blue);
+    }
+    .key { border-left-color: var(--green); background: #effaf7; }
+    .warning { border-left-color: var(--orange); background: #fff8f2; }
+    .small { color: var(--muted); font-size: 9pt; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+      margin: 18px 0;
+      align-items: stretch;
+    }
+    .flow.three { grid-template-columns: repeat(3, 1fr); }
+    .flow > div {
+      position: relative;
+      border: 1.5px solid #aabbd1;
+      border-radius: 10px;
+      padding: 13px 9px;
+      text-align: center;
+      background: white;
+      font-weight: 800;
+    }
+    .flow > div span { display: block; margin-top: 3px; color: var(--muted); font-size: 8.5pt; font-weight: 500; }
+    .flow > div:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      z-index: 1;
+      transform: translateY(-50%);
+      color: var(--blue);
+      font-size: 18pt;
+      font-weight: 800;
+    }
+    .flow .a { border-color: #4b80cf; color: #2458a6; }
+    .flow .b { border-color: #52a38a; color: #177960; }
+    .flow .c { border-color: #d78947; color: #b45c11; }
+    .flow .d { border-color: #997acb; color: #6549a8; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 9.3pt; }
+    th, td { padding: 9px 10px; border: 1px solid var(--line); vertical-align: top; }
+    th { background: #edf3fa; color: #153b71; font-weight: 800; }
+    tr:nth-child(even) td { background: #fbfcfe; }
+    .term { font-weight: 800; white-space: nowrap; }
+    .formula {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-radius: 7px;
+      background: #f3f6fa;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 9.5pt;
+    }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+    .compare > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 9px; }
+    .compare h4 { margin: 0 0 5px; color: var(--blue); }
+    .chapter-summary {
+      margin-top: 21px;
+      padding: 16px 18px;
+      border: 1px solid #b7d2c8;
+      border-radius: 8px;
+      background: #f4fbf8;
+    }
+    .chapter-summary strong { color: var(--green); }
+    .page-break { break-before: page; page-break-before: always; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    @media (max-width: 720px) {
+      main { width: 100%; margin: 0; padding: 30px 20px 50px; box-shadow: none; }
+      h1 { font-size: 23pt; }
+      .toc ol { columns: 1; }
+      .flow, .flow.three { grid-template-columns: 1fr; gap: 20px; }
+      .flow > div:not(:last-child)::after { right: 50%; top: auto; bottom: -24px; transform: translateX(50%) rotate(90deg); }
+      .compare { grid-template-columns: 1fr; }
+      table { font-size: 8.7pt; }
+    }
+    @media print {
+      @page { size: A4; margin: 14mm 13mm 16mm; }
+      body { background: white; font-size: 9.4pt; line-height: 1.5; }
+      main { width: auto; margin: 0; padding: 0; box-shadow: none; }
+      .cover { min-height: 245mm; break-after: page; page-break-after: always; }
+      h2 { margin-top: 26px; font-size: 17pt; }
+      h3 { margin-top: 18px; }
+      .toc { break-after: page; page-break-after: always; }
+      a { text-decoration: none; color: inherit; }
+      table { font-size: 8.2pt; }
+      th, td { padding: 6px 7px; }
+      .flow > div { padding: 8px 6px; }
+      .flow > div:not(:last-child)::after { right: -15px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="cover">
+    <div class="eyebrow">DSPM40040 · INTELLIGENT DEVICES · FINAL</div>
+    <h1>인텔리전스 디바이스<br>기말 학습 노트</h1>
+    <p class="subtitle">디스플레이 소자부터 근안 디스플레이, 광학엔진, 아이트래킹, 3D 센싱까지 — 패널에서 사람 눈으로 이어지는 시스템을 정리한 출력용 요약본</p>
+    <p class="meta">10/27 ~ 11/26 강의 기반 · 각 주차 앞부분의 최신 기사·연구 발표는 제외</p>
+  </header>
+
+  <aside class="notice">
+    <strong>범위 안내.</strong> 기말 범위의 각 주차는 앞에 학생의 최신 기사·연구 발표, 뒤에 교수 강의로 구성된다. 이 문서는 <strong>강의 본문만</strong> 정리하고, 발표 슬라이드(Apple HomeView, GlassTENG, TacPalm, 스트레처블 디스플레이 기사, SCENTRONIC 등)는 제외했다. 수치·제품 사양은 강의 시점 자료이므로 변할 수 있다.
+  </aside>
+
+  <section class="callout key avoid-break">
+    <h3 style="margin-top:0">기말 범위 한 줄 주제</h3>
+    <p><strong>좋은 패널(소자) 하나가 좋은 제품을 만드는 게 아니라, 패널 → 광학계 → 사람 눈으로 이어지는 전체 시스템을 함께 설계해야 한다.</strong></p>
+    <table>
+      <thead><tr><th>날짜</th><th>강의 주제</th><th>노트 위치</th></tr></thead>
+      <tbody>
+        <tr><td class="term">10/27</td><td>MicroLED / OLED / QD-OLED</td><td>1장</td></tr>
+        <tr><td class="term">10/29</td><td>Flexible · Foldable · Stretchable · Transparent</td><td>2장</td></tr>
+        <tr><td class="term">11/3</td><td>Near-Eye Display (NED) 구조와 광학</td><td>3장</td></tr>
+        <tr><td class="term">11/5</td><td>AR Optical Engine & Holographic</td><td>4장</td></tr>
+        <tr><td class="term">11/10</td><td>Eye Tracking & Sensor Fusion</td><td>5장</td></tr>
+        <tr><td class="term">11/17 · 11/19</td><td>LiDAR 및 depth sensing</td><td>6장</td></tr>
+        <tr><td class="term">11/24</td><td>Stereo → Light Field 3D 디스플레이</td><td>7장</td></tr>
+        <tr><td class="term">11/26</td><td>Vision Pro vs XReal 시스템 비교</td><td>8장</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <nav class="toc">
+    <h2>목차</h2>
+    <ol>
+      <li><a href="#microled">MicroLED / OLED / QD-OLED</a></li>
+      <li><a href="#flexible">Flexible · Foldable · Stretchable · Transparent</a></li>
+      <li><a href="#ned">Near-Eye Display 구조와 광학</a></li>
+      <li><a href="#engine">Optical Engine & Holographic</a></li>
+      <li><a href="#eye">Eye Tracking & Sensor Fusion</a></li>
+      <li><a href="#lidar">LiDAR와 Depth Sensing</a></li>
+      <li><a href="#lightfield">Stereo → Light Field 3D</a></li>
+      <li><a href="#casestudy">Vision Pro vs XReal 시스템 비교</a></li>
+    </ol>
+  </nav>
+
+  <!-- ===================== 1 ===================== -->
+  <section id="microled">
+    <h2>1. MicroLED / OLED / QD-OLED</h2>
+    <p>차세대 디스플레이가 필요한 이유는 요구조건이 양극단이기 때문이다. AR용은 <strong>초소형·초고밀도·고휘도</strong>가, 대형은 <strong>대면적 수율·비용</strong>이 핵심이다.</p>
+    <ul>
+      <li>야외·광학계용 <strong>높은 휘도(high luminance)</strong></li>
+      <li>웨어러블용 <strong>저전력(low power)</strong></li>
+      <li>near-eye display용 <strong>고화소밀도(PPI)</strong></li>
+      <li>대면적 제조의 <strong>수율과 비용</strong></li>
+    </ul>
+
+    <h3>1.1 디스플레이 기술 분류</h3>
+    <table>
+      <thead><tr><th>방식</th><th>발광 구조</th><th>핵심</th></tr></thead>
+      <tbody>
+        <tr><td class="term">LCD</td><td>백라이트 + 광변조</td><td>스스로 발광하지 못하고 뒤의 빛을 액정으로 조절. 비자발광.</td></tr>
+        <tr><td class="term">OLED</td><td>유기물 자발광</td><td>각 픽셀의 유기 발광층이 직접 빛을 냄. 백라이트 불필요.</td></tr>
+        <tr><td class="term">MicroLED</td><td>무기 반도체 자발광</td><td>μm 크기 무기 LED가 직접 발광. 고휘도·장수명 잠재력.</td></tr>
+        <tr><td class="term">QD-OLED</td><td>Blue OLED + QD 색변환</td><td>청색 OLED 빛을 양자점(QD)이 적·녹으로 변환.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>자발광 vs 비자발광:</strong> OLED·MicroLED는 픽셀이 스스로 빛을 내는 self-emissive. LCD는 별도 백라이트가 필요하다.</div>
+
+    <h3>1.2 LED 발광 원리</h3>
+    <div class="formula">순방향 bias → 전자·정공 주입 → 활성층에서 재결합 → 밴드갭 크기의 광자 방출</div>
+    <p>광자 에너지와 파장의 관계:</p>
+    <div class="formula">E ≈ hc / λ ≈ E_g   (예: 450 nm 청색 광자 ≈ 2.76 eV)</div>
+    <ul>
+      <li>h = 6.626 × 10⁻³⁴ J·s (플랑크 상수), c = 3.00 × 10⁸ m/s, λ = 파장, E_g = 밴드갭 에너지</li>
+      <li>밴드갭이 크면 → 광자 에너지 큼 → 파장 짧음 → 파란색 쪽</li>
+      <li>밴드갭이 작으면 → 광자 에너지 작음 → 파장 김 → 빨간색 쪽</li>
+      <li>색마다 다른 재료: 청·녹은 <strong>InGaN/GaN</strong>, 적색은 <strong>AlInGaP</strong></li>
+    </ul>
+
+    <h3>1.3 InGaN LED 단면 구조</h3>
+    <div class="formula">상부 전극 / p-GaN / MQW(발광) / n-GaN / 버퍼층 / 성장 기판</div>
+    <p><strong>MQW</strong>(Multiple Quantum Wells, 다중양자우물)에서 실제 발광이 일어난다. 전류 확산 구조와 광추출 구조가 더해진다.</p>
+
+    <h3>1.4 효율: IQE · EQE · WPE</h3>
+    <table>
+      <thead><tr><th>용어</th><th>풀네임</th><th>정의</th></tr></thead>
+      <tbody>
+        <tr><td class="term">IQE</td><td>Internal Quantum Efficiency</td><td>주입된 전자·정공 중 내부에서 광자로 바뀐 비율. “안에서 빛이 잘 생기나”</td></tr>
+        <tr><td class="term">EQE</td><td>External Quantum Efficiency</td><td>주입 전자 수 대비 소자 밖으로 나온 광자 수. “그 빛이 밖으로 나오나”</td></tr>
+        <tr><td class="term">WPE</td><td>Wall-Plug Efficiency</td><td>공급 전기 에너지 대비 광 출력 비율. “전기를 빛으로 얼마나 효율적으로”</td></tr>
+      </tbody>
+    </table>
+    <p class="small">일반적으로 WPE ≤ EQE. 내부에서 잘 만들어도(IQE 높아도) 광추출이 나쁘면 EQE가 낮아진다.</p>
+
+    <h3>1.5 미세 픽셀의 효율 문제</h3>
+    <ul>
+      <li>픽셀을 작게 만들수록 <strong>표면/부피 비</strong>가 커져 측벽 손상·비방사 재결합이 늘어난다.</li>
+      <li>전류 집중(current crowding), 접촉 손실도 발생.</li>
+      <li>해결: 측벽 <strong>passivation</strong>과 구조 최적화.</li>
+    </ul>
+
+    <h3>1.6 Mass Transfer: 왜 핵심 난제인가</h3>
+    <ul>
+      <li>4K RGB = 3840 × 2160 × 3 ≈ <strong>2,488만 소자</strong>. 아주 작은 불량률도 수많은 불량 픽셀이 된다.</li>
+      <li>제조비용은 <strong>정렬 정밀도 × 처리량 × 수율</strong>로 결정된다.</li>
+      <li>전사 방식: Transfer printing(elastomer stamp), Laser-assisted transfer, Fluidic/Self-assembly, Wafer bonding(고밀도 마이크로디스플레이).</li>
+      <li>검사·수리: defect mapping → 불량 소자 교체 또는 중복 픽셀 설계 → 휘도·색 calibration.</li>
+    </ul>
+
+    <h3>1.7 풀컬러 구현 3가지 전략</h3>
+    <table>
+      <thead><tr><th>전략</th><th>방식</th><th>장점 / 한계</th></tr></thead>
+      <tbody>
+        <tr><td class="term">RGB chips</td><td>적·녹·청 LED 칩을 각각 집적</td><td>직접 발광, 색변환 손실 없음 / 이종 재료·공정·정렬이 복잡</td></tr>
+        <tr><td class="term">Color conversion</td><td>청색/UV LED + QD·형광체 색변환</td><td>공통 청색 광원 활용 / 변환 손실, 광 누설, pixel crosstalk</td></tr>
+        <tr><td class="term">Monolithic / Stacking</td><td>다색 에피 또는 수직 적층·이종 집적</td><td>높은 집적 잠재력 / 공정 복잡·성숙도 부족</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.8 Backplane과 AR용 MicroLED</h3>
+    <ul>
+      <li><strong>Passive matrix</strong>: 행·열 순차 구동. <strong>Active matrix</strong>: 픽셀별 구동 상태 유지. 대형은 TFT, 미세 피치는 CMOS backplane.</li>
+      <li><strong>μLEDoS (MicroLED-on-Silicon)</strong>: MicroLED array + 실리콘 CMOS backplane. 고화소밀도·빠른 변조. 과제는 bonding, 열 관리, 수율.</li>
+      <li><strong>PPI 계산</strong>: PPI = 25,400 / 픽셀 피치 p(μm). 예: p = 10 μm → 2,540 PPI.</li>
+    </ul>
+    <div class="chapter-summary"><strong>요약:</strong> MicroLED는 무기 자발광으로 고휘도·장수명 잠재력이 크지만, 미세 픽셀 효율·mass transfer 수율·풀컬러 구현이 핵심 과제다. OLED는 유기 자발광, QD-OLED는 청색 OLED + QD 색변환이다.</div>
+  </section>
+
+  <!-- ===================== 2 ===================== -->
+  <section id="flexible" class="page-break">
+    <h2>2. Flexible · Foldable · Stretchable · Transparent</h2>
+    <p>유연 디스플레이의 성패는 발광층보다 <strong>전체 적층(stack)의 변형 설계</strong>에 좌우된다. 기계적 변형과 광학적 특성은 서로 독립적인 분류다.</p>
+
+    <h3>2.1 네 가지 form factor</h3>
+    <table>
+      <thead><tr><th>구분</th><th>변형</th><th>핵심 이슈</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Flexible</td><td>곡률을 갖는 굽힘</td><td>반복 굽힘 시 stack crack, 수분 침투(WVTR) 관리</td></tr>
+        <tr><td class="term">Foldable</td><td>작은 반경의 반복 접힘</td><td>중립면, 최소 반경, UTG 보호, hinge, crease</td></tr>
+        <tr><td class="term">Stretchable</td><td>면내 인장·이축 변형</td><td>strain isolation × pixel fill factor × 전극 신뢰성</td></tr>
+        <tr><td class="term">Transparent</td><td>화면 뒤 배경 투과</td><td>투과율 × 실환경 contrast × haze</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.2 Flexible OLED 적층 구조</h3>
+    <div class="formula">Cover window / OCA / Touch·optical film / TFE / OLED+TFT backplane / PI substrate</div>
+    <table>
+      <thead><tr><th>층</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Cover window</td><td>외부 충격·스크래치 차단</td></tr>
+        <tr><td class="term">OCA</td><td>Optically Clear Adhesive. 적층 접착과 응력(shear) 완화</td></tr>
+        <tr><td class="term">TFE</td><td>Thin Film Encapsulation. 수분·산소 차단(무기 barrier + 유기 planarization)</td></tr>
+        <tr><td class="term">OLED + TFT</td><td>발광층과 픽셀 구동 backplane</td></tr>
+        <tr><td class="term">PI substrate</td><td>Polyimide. 유연한 기계적 지지 기판</td></tr>
+      </tbody>
+    </table>
+    <p class="small">기판 선택: PI(박막·유연·내열, 흡습 주의), PET(저비용·공정온도 제약), PEN(PET보다 내열 유리), UTG(표면 경도·광학, 파손 관리 중요).</p>
+
+    <h3>2.3 굽힘 역학: 핵심 공식</h3>
+    <div class="formula">ε(y) ≈ y / R      표면 변형률 ε_surface ≈ t / (2R)</div>
+    <ul>
+      <li>ε: 변형률(무차원), y: 중립면에서의 거리, t: 두께, R: 굽힘 반경</li>
+      <li>바깥면은 인장(+ε), 안쪽면은 압축(−ε)</li>
+    </ul>
+    <p><strong>계산 예:</strong> t = 100 μm, R = 5 mm → ε ≈ 0.10 / (2×5) = 0.01 = 1.0%. R이 2 mm로 작아지면 ε ≈ 2.5%.</p>
+    <p><strong>역계산 예:</strong> 허용 변형률 ε_allow = 0.5%, t = 80 μm → R_min ≈ t / (2 ε_allow) = 0.08 / 0.01 = 8 mm.</p>
+    <div class="callout key"><strong>직관:</strong> 반경 R이 작을수록(더 심하게 접을수록) 표면 변형률이 커진다. 두께 t가 얇을수록 같은 반경에서 변형률이 작아져 유리하다.</div>
+
+    <h3>2.4 중립면(Neutral plane) 엔지니어링</h3>
+    <ul>
+      <li>중립면: 굽힘 시 인장·압축 변형률이 0이 되는 위치.</li>
+      <li>취약층(TFT·무기 barrier)을 중립면 근처에 두면 strain이 줄어든다.</li>
+      <li>다층 중립면은 각 층의 탄성계수(E)와 두께에 좌우된다.</li>
+    </ul>
+    <div class="formula">y_n = Σ(Eᵢ Aᵢ yᵢ) / Σ(Eᵢ Aᵢ)</div>
+
+    <h3>2.5 Foldable: In-folding vs Out-folding</h3>
+    <div class="compare avoid-break">
+      <div><h4>In-folding</h4><p>화면이 안쪽. 접힌 상태에서 화면 보호에 유리. hinge·곡률 반경·crease 관리가 관건.</p></div>
+      <div><h4>Out-folding</h4><p>화면이 바깥쪽. 노출면이라 cover window 충격 보호 요구가 커진다.</p></div>
+    </div>
+    <p class="small">주요 소재: UTG(얇은 유리의 단단한 표면), CPI(Colorless Polyimide, 투명 cover 후보), OCA(접착·광학·shear 완화). 고장 모드: crack, delamination, crease, mura/pixel failure.</p>
+
+    <h3>2.6 Stretchable: 왜 더 어려운가</h3>
+    <ul>
+      <li>굽힘과 달리 인장은 <strong>면적과 픽셀 간격 자체가 변한다</strong>. 반도체·무기 barrier는 큰 인장을 견디기 어렵다.</li>
+      <li>전극 단선 방지와 pixel fill factor 유지가 서로 충돌한다.</li>
+    </ul>
+    <table>
+      <thead><tr><th>접근</th><th>방식</th></tr></thead>
+      <tbody>
+        <tr><td class="term">A. Intrinsically stretchable</td><td>신축성 고분자·전도체·반도체를 직접 사용. 과제: 이동도·안정성·집적도·수명</td></tr>
+        <tr><td class="term">B. Island–Bridge</td><td>Island(rigid pixel) + serpentine bridge(면내 변형 흡수) + elastomer 기판. 기존 고성능 픽셀과 조합 가능</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">λ = L / L₀,  ε_engineering = (L − L₀)/L₀      예: 25% 인장 → 100 ppi ÷ 1.25 = 80 ppi</div>
+    <p class="small">픽셀 수 고정 상태로 늘리면 선밀도(PPI)가 감소하고 비발광 공간이 커져 fill factor·균일도가 떨어진다.</p>
+
+    <h3>2.7 Transparent: 핵심은 ambient contrast</h3>
+    <ul>
+      <li>Transparent ≠ invisible. 배경을 투과하면서 영상도 표시한다.</li>
+      <li>Total transmittance T(배경광 통과 비율), Haze(산란에 의한 배경 흐림)를 함께 본다.</li>
+      <li>대비는 배경 조도와 발광 휘도의 함수다.</li>
+    </ul>
+    <div class="formula">C ≈ (L_bg + L_on) / (L_bg + L_off)</div>
+    <p><strong>예:</strong> L_bg = 300, L_on = 300, L_off = 0 → C = 2. 배경이 밝을수록(L_bg ↑) contrast는 1에 가까워진다.</p>
+    <div class="chapter-summary"><strong>요약:</strong> Foldable은 중립면·반경·접착/보호, Stretchable은 strain isolation과 fill factor 균형, Transparent는 투과율이 아니라 ambient contrast가 핵심이다.</div>
+  </section>
+
+  <!-- ===================== 3 ===================== -->
+  <section id="ned" class="page-break">
+    <h2>3. Near-Eye Display 구조와 광학</h2>
+    <p>NED의 핵심 질문: <strong>작은 디스플레이의 빛을 어떻게 넓고 선명한 시야로 눈에 전달할 것인가.</strong> 좋은 패널이 반드시 좋은 NED 제품은 아니다.</p>
+    <div class="flow avoid-break">
+      <div class="a">Microdisplay<span>영상 소스</span></div>
+      <div class="b">Imaging optics<span>투사·확대</span></div>
+      <div class="c">Combiner / Eyepiece<span>결합·전달</span></div>
+      <div class="d">Eye<span>사람 눈</span></div>
+    </div>
+
+    <h3>3.1 AR vs VR 구조</h3>
+    <div class="compare avoid-break">
+      <div><h4>AR / Optical see-through</h4><p>실제 광경이 광학계로 투과되고, 그 위에 가상 영상을 중첩한다. combiner가 필요하다.</p></div>
+      <div><h4>VR / Immersive</h4><p>외부 광경을 광학적으로 차단하고, 디스플레이가 만든 장면만 보여준다. eyepiece 중심.</p></div>
+    </div>
+
+    <h3>3.2 Microdisplay 종류</h3>
+    <table>
+      <thead><tr><th>종류</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td class="term">OLED-on-Si</td><td>자발광, 높은 픽셀밀도. 휘도·열·수명 고려</td></tr>
+        <tr><td class="term">LCoS</td><td>반사형 광변조, 편광 광학. 별도 조명·PBS 필요</td></tr>
+        <tr><td class="term">MicroLED</td><td>자발광, 높은 휘도 잠재력. RGB 집적·균일도 과제</td></tr>
+      </tbody>
+    </table>
+
+    <h3>3.3 AR combiner 3가지 방식</h3>
+    <table>
+      <thead><tr><th>방식</th><th>원리</th><th>trade-off</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Birdbath</td><td>곡면 반사경 + beam splitter</td><td>이미지 품질 확보 쉬움 / 전면부가 두꺼워지고 분기 광학 손실</td></tr>
+        <tr><td class="term">Waveguide</td><td>TIR + in/out-coupler</td><td>안경형 얇은 폼팩터 / 광효율·색균일도 과제</td></tr>
+        <tr><td class="term">Freeform / Prism</td><td>프리즘·자유곡면 결합</td><td>설계 자유도 / 제조·수차 부담</td></tr>
+      </tbody>
+    </table>
+    <p><strong>TIR</strong>(Total Internal Reflection, 전반사) 임계각:</p>
+    <div class="formula">θ_c = asin(n₂ / n₁),  n₁ > n₂      예: n₁=1.8, n₂=1.0 → θ_c ≈ 33.7°</div>
+    <p class="small">입사각 &gt; 임계각이면 TIR 발생. coupler 종류: diffractive grating, reflective/geometric, volume holographic. <strong>EPE</strong>(Exit Pupil Expansion)로 하나의 입력 동공을 여러 출사 위치로 복제해 eyebox를 넓힌다.</p>
+
+    <h3>3.4 VR Pancake 광학</h3>
+    <ul>
+      <li>기존 Fresnel/단순 렌즈는 긴 광경로가 필요해 모듈이 두껍다.</li>
+      <li>Pancake는 선·원편광 상태와 half mirror를 이용해 <strong>광경로를 접어(folded path)</strong> 두께를 줄인다.</li>
+      <li>다중 반사·편광 필터링 때문에 광손실이 크다 → 광원 고휘도·발열·배터리와 직결된다.</li>
+    </ul>
+
+    <h3>3.5 핵심 성능 지표와 공식</h3>
+    <table>
+      <thead><tr><th>지표</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td class="term">FoV</td><td>Field of View. 화면이 차지하는 시야각</td></tr>
+        <tr><td class="term">PPD</td><td>Pixels Per Degree. 1도당 픽셀 수 (선명도)</td></tr>
+        <tr><td class="term">Eyebox</td><td>이미지가 유지되는 눈 위치 허용 범위</td></tr>
+        <tr><td class="term">Eye relief</td><td>최종 광학면과 눈 사이 거리</td></tr>
+        <tr><td class="term">IPD</td><td>Inter-Pupillary Distance. 좌·우 동공 중심 간 거리</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">FoV ≈ 2·tan⁻¹(W / 2f)      예: W=12 mm, f=20 mm → FoV ≈ 33.4°</div>
+    <div class="formula">PPD ≈ N_h / FoV_h      예: 1920 px / 40° = 48 PPD</div>
+    <div class="formula">광효율 η_total = η₁ × η₂ × …      예: 0.70 × 0.40 = 0.28 (28%)</div>
+    <div class="callout warning"><strong>핵심 trade-off:</strong> 같은 픽셀 수에서 FoV를 넓히면 평균 PPD가 떨어진다(1920 px: 30°→64 PPD, 60°→32 PPD, 90°→21.3 PPD). FoV·eyebox를 키우면 étendue 제약으로 광손실·수차 부담이 커진다.</div>
+
+    <h3>3.6 사람 눈과 품질 이슈</h3>
+    <ul>
+      <li><strong>Vergence–Accommodation</strong>: vergence(두 눈 시선이 만나는 거리)와 accommodation(수정체 초점 거리)이 고정 초점 NED에서 불일치(VAC)할 수 있다.</li>
+      <li><strong>MTF</strong>(Modulation Transfer Function): 광학계가 명암 대비를 얼마나 잘 유지하는지의 지표.</li>
+      <li>Ghost(의도치 않은 반사), stray light(산란광), uniformity(시야·동공 위치별 균일성)도 품질 요인.</li>
+      <li><strong>Foveated rendering</strong>: eye tracker로 시선을 추정해 중심 시야만 고해상도로 렌더링 → 계산량·전력 절감.</li>
+      <li>차세대: Varifocal(초점거리 가변), Holographic(파면 재구성), Beam steering(출사각 제어).</li>
+    </ul>
+    <div class="chapter-summary"><strong>요약:</strong> AR은 waveguide(TIR·coupling·EPE), VR은 pancake(편광·folded path·효율)가 핵심. FoV / PPD / eyebox / 효율은 서로 trade-off이므로 함께 최적화해야 한다.</div>
+  </section>
+
+  <!-- ===================== 4 ===================== -->
+  <section id="engine" class="page-break">
+    <h2>4. Optical Engine & Holographic</h2>
+    <p>광학엔진은 <strong>광원 → 변조 → 결합기 → 눈</strong>으로 이어지는 시스템이다. 변조 방식과 광학 결합기가 함께 성능을 결정한다.</p>
+
+    <h3>4.1 AR 광학엔진 3가지 경로</h3>
+    <table>
+      <thead><tr><th>방식</th><th>원리</th><th>최적화 포인트</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Image panel</td><td>MicroLED/OLEDoS가 화소로 직접 영상 생성</td><td>자발광 ↔ 고집적·열·색재현</td></tr>
+        <tr><td class="term">Spatial modulator</td><td>LCoS/DMD가 입사광을 화소별 변조</td><td>조명계·편광 관리 ↔ 정교한 wavefront 제어</td></tr>
+        <tr><td class="term">Scanning (LBS)</td><td>MEMS/beam deflector가 광선을 시간순으로 주사</td><td>작은 광원·각도 주사 ↔ speckle·속도·안전</td></tr>
+      </tbody>
+    </table>
+    <p class="small">LCoS: CMOS backplane + LC layer + 반사 전극, PBS·편광 조합. Phase-only SLM으로 CGH 구동 가능. LBS: RGB laser 변조 후 X/Y 주사, laser speckle·안전성·밝기 균일도가 관건.</p>
+
+    <h3>4.2 홀로그래픽 NED와 SLM</h3>
+    <ul>
+      <li>기존 2D 광학계는 고정된 가상 영상면에만 초점을 준다.</li>
+      <li><strong>CGH</strong>(Computer-Generated Hologram)는 복소 광파의 위상/진폭을 제어해 파면을 재구성 → 다중 깊이 단서·초점 제어 가능.</li>
+      <li>제약: SLM 공간대역폭, speckle, 계산량.</li>
+    </ul>
+    <div class="formula">입사장 E(x,y) = A(x,y)·exp[i·φ(x,y)],  광세기 I ∝ |E|²</div>
+    <p class="small">Phase-only SLM은 주로 φ(x,y)를 제어하고, 전파 후 간섭으로 원하는 강도 패턴을 만든다. CGH 생성: 목표 영상·깊이 정의 → 프레넬 전파로 SLM 위상 계산 → phase-only 제약 반복 최적화 → 회절광 재구성.</p>
+
+    <h3>4.3 SLM pixel pitch와 회절각</h3>
+    <div class="formula">sin θ_max ≈ λ / (2p)      예: λ=532 nm, p=4 µm → θ_max ≈ 3.81° (한쪽), 2θ_max ≈ 7.63°</div>
+    <ul>
+      <li>pixel pitch p가 작을수록 가능한 회절각이 커진다.</li>
+      <li>전체 회절각을 FoV에 쓰면 pupil 확장(eyebox) 여유가 줄어든다 → FoV·eyebox trade-off.</li>
+    </ul>
+
+    <h3>4.4 Eyebox 확장과 Pupil Steering</h3>
+    <table>
+      <thead><tr><th>방식</th><th>원리</th><th>trade-off</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Passive pupil replication</td><td>회절/반사로 복수의 출사 동공 생성</td><td>동시 사용 가능 ↔ 밝기 분산</td></tr>
+        <tr><td class="term">Active pupil steering</td><td>시선 위치에 따라 pupil을 이동</td><td>광량 집중 ↔ tracking 속도·동기화 요구</td></tr>
+      </tbody>
+    </table>
+    <p>Maxwellian view는 투사광을 눈 동공 근방의 작은 영역에 집속해 초점 허용 범위를 넓히지만, 작은 pupil/eyebox가 관찰 안정성을 제한한다.</p>
+    <div class="formula">LC Beam Deflector 조향: sin θ ≈ (λ/2π)·dφ/dx</div>
+    <p class="small">동적 steering 순서: eye tracker로 pupil 위치 추정 → 요구 조향각 계산 → LC BD/MEMS/SLM으로 빔 방향 조절 → 실제 동공에 정렬. CGH/SLM은 영상 정보를, BD는 전파 방향/exit pupil 위치를 담당(역할 분리).</p>
+
+    <h3>4.5 실제 오차와 효율 계산</h3>
+    <ul>
+      <li>Pupil tracking latency, speckle·zero-order·twin-image artifact, RGB 파장별 조향 차이, SLM/BD 온도 의존성·편광·정렬 오차.</li>
+      <li>회절각은 파장 의존: sin θ ∝ λ → RGB에서 FoV·출사 동공 위치 차이를 보정해야 한다.</li>
+    </ul>
+    <div class="formula">전체 광효율 = 엔진 75% × coupling 40% × waveguide 20% = 6%</div>
+    <div class="formula">조향각 θ·눈 거리 L → 측면 이동 Δx = L·tan θ   (예: 4°, L=80 mm → Δx ≈ 5.59 mm)</div>
+    <div class="chapter-summary"><strong>요약:</strong> AR 광학엔진은 변조 방식(LCoS/MicroLED/LBS)과 결합기가 함께 결정된다. CGH는 위상으로 파면을 설계하고, 작은 pixel pitch는 회절각에, pupil steering은 eyebox에 기여한다.</div>
+  </section>
+
+  <!-- ===================== 5 ===================== -->
+  <section id="eye" class="page-break">
+    <h2>5. Eye Tracking & Sensor Fusion</h2>
+    <p>Eye tracking은 단순히 “어디를 보나”가 아니라 pupil 위치·gaze·blink·pupil size까지 측정하는 다차원 센서다. XR은 sensing–estimation–rendering–optics의 폐루프 시스템이다.</p>
+
+    <h3>5.1 무엇을 측정하는가</h3>
+    <table>
+      <thead><tr><th>용어</th><th>뜻</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Pupil center</td><td>카메라 이미지 속 동공 중심</td></tr>
+        <tr><td class="term">Eye position</td><td>디바이스 기준 3D 눈 위치</td></tr>
+        <tr><td class="term">Gaze direction</td><td>시선이 향하는 3D 방향 벡터</td></tr>
+        <tr><td class="term">Gaze point</td><td>표면 또는 가상 영상면과의 교점</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.2 PCCR 원리</h3>
+    <div class="flow avoid-break">
+      <div class="a">NIR LED<span>눈에 적외선 조사</span></div>
+      <div class="b">IR camera<span>눈 영상 획득</span></div>
+      <div class="c">Feature fit<span>pupil·glint 검출, 눈 모델</span></div>
+      <div class="d">Gaze vector<span>시선 방향</span></div>
+    </div>
+    <ul>
+      <li><strong>PCCR</strong> = Pupil Center–Corneal Reflection. 동공 중심(P)과 각막 반사점(glint, G)의 상대 위치로 시선을 추정한다.</li>
+      <li>눈이 회전하면 pupil center는 크게 움직이지만 glint는 상대적으로 안정적인 기준점.</li>
+      <li>핵심 특징량: <strong>Δ = P − G</strong> 벡터.</li>
+      <li>pupil 검출: IR 영상 → 노이즈 제거·대비 향상 → thresholding/edge → ellipse fitting으로 center·diameter.</li>
+    </ul>
+    <p class="small">Optical axis와 visual axis는 일치하지 않아 <strong>angle kappa</strong> 보정이 필요하다. 사용자별·착용 위치별 차이 때문에 <strong>calibration</strong>이 반드시 필요하고, 실패 시 head-gaze 같은 fallback 경로가 있어야 한다.</p>
+
+    <h3>5.3 아이트래킹이 측정하는 안구 운동</h3>
+    <table>
+      <thead><tr><th>신호</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Fixation</td><td>시선이 비교적 안정적으로 머무는 구간 (무엇에 주의하는지)</td></tr>
+        <tr><td class="term">Saccade</td><td>고정점 사이의 빠른 안구 이동 (중간에는 시각 정보 감소)</td></tr>
+        <tr><td class="term">Smooth pursuit</td><td>움직이는 대상을 따라가는 연속 운동 (AR 오브젝트 추종)</td></tr>
+        <tr><td class="term">Blink</td><td>눈꺼풀 개폐. 피로·주의·추적 품질과 연관</td></tr>
+        <tr><td class="term">Pupil size</td><td>조도뿐 아니라 인지 부하·각성도와도 연관</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.4 센서 3종과 좌표계</h3>
+    <table>
+      <thead><tr><th>센서</th><th>측정</th><th>특성</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Eye tracker</td><td>눈 회전·동공 위치</td><td>gaze 추정</td></tr>
+        <tr><td class="term">IMU</td><td>각속도·specific force</td><td>고속, 적분 시 drift 누적</td></tr>
+        <tr><td class="term">World camera / SLAM</td><td>외부 환경 기준 위치</td><td>느리지만 절대 위치 기준 제공</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Head pose</strong>: world 기준 머리 위치+회전. <strong>Eye-in-head</strong>: 머리 기준 눈 위치·시선. <strong>World gaze</strong>: 둘을 결합.</li>
+      <li>같은 gaze라도 머리가 움직이면 world 시선은 달라진다 → 좌표 변환 필요.</li>
+    </ul>
+
+    <h3>5.5 센서 융합과 지연</h3>
+    <ul>
+      <li><strong>Complementary filter</strong>: IMU의 빠른 예측 + vision/SLAM의 저주파 절대 보정.</li>
+      <li><strong>EKF</strong>(Extended Kalman Filter): Predict(운동 모델로 상태 전파) → Update(관측과 비교, residual로 보정). 결과는 추정치이며 신뢰도가 중요.</li>
+      <li><strong>Timestamp 동기화</strong>: eye·IMU·camera의 주기가 달라, 오래된 gaze를 최신 head pose와 합치면 오차가 생긴다. 공통 clock 필요.</li>
+    </ul>
+    <div class="formula">Motion-to-photon latency = exposure/readout + feature·fusion + rendering/scanout + 광학 응답</div>
+    <div class="formula">위치 오차 Δx ≈ v·Δt,  각도 오차 Δθ ≈ ω·Δt   (움직임이 빠를수록 같은 지연도 큰 오차)</div>
+    <p class="small">Sampling rate와 end-to-end 지연은 다르다. 120 Hz → 프레임 간격 8.33 ms이지만 전체 지연은 exposure+processing+communication+actuation의 합이다. Prediction/late-stage reprojection으로 보정하되 과도한 예측은 overshoot·떨림을 만든다.</p>
+
+    <h3>5.6 Foveated Rendering vs Pupil Steering</h3>
+    <div class="compare avoid-break">
+      <div><h4>Foveated rendering</h4><p>gaze point 주변만 고해상도로 렌더링 → 계산량·전력 절감. 영상 계산 자원 최적화가 목적.</p></div>
+      <div><h4>Pupil steering</h4><p>광선이 실제 동공으로 들어오게 조향. 광학 전달이 목적. SLM 영상 형성과 BD 조향은 분리 설계 가능.</p></div>
+    </div>
+    <p class="small">추적 실패 상황: blink, occlusion, 안경 반사, 속눈썹 가림. low confidence를 감지해 최근 좌표 유지 또는 넓은 eyebox 모드로 fallback.</p>
+    <div class="chapter-summary"><strong>요약:</strong> Eye tracking은 PCCR로 pupil·gaze를 구분해 추정하고, IMU+vision 융합으로 고속 추정과 drift 보정을 상보적으로 수행한다. latency와 prediction이 영상·광학 제어 품질을 좌우한다.</div>
+  </section>
+
+  <!-- ===================== 6 ===================== -->
+  <section id="lidar" class="page-break">
+    <h2>6. LiDAR와 Depth Sensing</h2>
+    <p>LiDAR는 빛을 쏘고 반사광으로 거리를 재서 3D 공간을 얻는 depth sensing의 한 방식이다. 먼저 depth sensing 전체 분류를 잡고 ToF를 자세히 본다.</p>
+
+    <h3>6.1 Optical Depth Sensing 분류</h3>
+    <table>
+      <thead><tr><th>구분</th><th>방식</th><th>설명</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Passive</td><td>Stereo, Light field, Focus</td><td>별도 광원 없이 영상 정보로 거리 추정</td></tr>
+        <tr><td class="term">Active · Indirect</td><td>Structured light, iToF(AMCW), interferometry</td><td>광원을 쏘되, 위상·패턴으로 간접 추정</td></tr>
+        <tr><td class="term">Active · Direct</td><td>Pulsed LiDAR(dToF), FMCW</td><td>광원을 쏘고 도착 시간을 직접 측정</td></tr>
+      </tbody>
+    </table>
+
+    <h3>6.2 대표 거리 측정 방식 비교</h3>
+    <table>
+      <thead><tr><th>방식</th><th>원리</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Stereo</td><td>복수 카메라의 삼각측량(triangulation). 핵심은 두 영상의 동일 지점 찾기(correspondence problem)</td></tr>
+        <tr><td class="term">Structured light</td><td>카메라 1개를 projector로 대체해 패턴 투사. known geometry로 correspondence 문제 해결</td></tr>
+        <tr><td class="term">iToF (AMCW)</td><td>변조된 연속광을 쏘고 반사광의 위상차를 계산 (lock-in 방식)</td></tr>
+        <tr><td class="term">dToF (LiDAR)</td><td>짧은 pulse 광을 쏘고 반사광의 도착 시간차를 직접 계산</td></tr>
+      </tbody>
+    </table>
+    <div class="compare avoid-break">
+      <div><h4>dToF (Direct ToF)</h4><p>짧은 pulse 발사 → 반사광 도착 시각을 직접 측정 → 거리 = c·Δt/2. SPAD·TDC처럼 빠른 시간 측정 소자 필요.</p></div>
+      <div><h4>iToF (Indirect ToF)</h4><p>변조광의 위상차 φ로 시간을 간접 추정. 먼 거리에서 phase wrapping(거리 모호성) 주의.</p></div>
+    </div>
+
+    <h3>6.3 광검출기: APD vs SPAD</h3>
+    <table>
+      <thead><tr><th>소자</th><th>gain</th><th>동작</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Photodiode (PD)</td><td>&lt; 1</td><td>기본 광검출, 증폭 없음</td></tr>
+        <tr><td class="term">APD</td><td>약 10~1000</td><td>Avalanche Photodiode. charge accumulation 먼저, 선형 증폭</td></tr>
+        <tr><td class="term">SPAD</td><td>약 10⁶</td><td>Single-Photon Avalanche Diode. 단일 광자도 검출, peak current detection, Geiger 모드</td></tr>
+      </tbody>
+    </table>
+    <p class="small">SPAD 관련 비이상성: DCR(Dark Count Rate, 빛 없어도 생기는 신호), optical crosstalk, afterpulse(여진), hold-off/dead time. afterpulse는 hold-off time으로 줄이지만 dead time이 늘어난다.</p>
+
+    <h3>6.4 스캔 방식과 시스템</h3>
+    <ul>
+      <li>2D raster scan(single spot), 1D line scan(blade illumination), <strong>flash LiDAR</strong>(scan 없이 flood illumination).</li>
+      <li><strong>TCSPC</strong>(Time-Correlated Single-Photon Counting): 고속 광원과 결합해 높은 정확도·넓은 dynamic range·짧은 데이터 수집 시간을 제공.</li>
+      <li>송신(Tx): VCSEL, DOE(Diffractive Optics Element)로 빛을 분기. 수신(Rx): time-gated CMOS/CCD → APD → SPAD로 발전.</li>
+      <li>총 타이밍 불확실성 σ_total은 개별 기여 성분의 RMS 합(통계적 독립 가정).</li>
+      <li>실사용 예: Apple iPad Pro LiDAR는 VCSEL + DOE + SPAD 기반 dToF.</li>
+    </ul>
+    <div class="chapter-summary"><strong>요약:</strong> depth sensing은 passive(stereo 등)와 active(structured light, iToF, dToF)로 나뉜다. LiDAR는 dToF가 대표적이며, 검출기는 PD→APD→SPAD로 민감도가 커지되 DCR·afterpulse 같은 잡음 관리가 핵심이다.</div>
+  </section>
+
+  <!-- ===================== 7 ===================== -->
+  <section id="lightfield" class="page-break">
+    <h2>7. Stereo → Light Field 3D 디스플레이</h2>
+    <p>2D 패널에서 입체감을 만드는 원리와, 안경식/무안경식, 그리고 위치×방향을 제어하는 light field까지의 흐름이다.</p>
+
+    <h3>7.1 Depth cue (깊이 단서)</h3>
+    <table>
+      <thead><tr><th>종류</th><th>단서</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Monocular</td><td>원근, 가림(occlusion), 그림자, 크기</td></tr>
+        <tr><td class="term">Binocular</td><td>좌·우 눈 영상의 차이 (disparity)</td></tr>
+        <tr><td class="term">Motion parallax</td><td>움직일 때의 상대 변위</td></tr>
+        <tr><td class="term">Accommodation</td><td>수정체의 초점 조절</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 Binocular Disparity와 깊이</h3>
+    <ul>
+      <li>두 눈은 IPD(두 눈 사이 거리)만큼 떨어져 다른 시점을 본다. 가까운 물체일수록 좌·우 영상 위치 차이(disparity)가 크다.</li>
+      <li>뇌가 두 영상의 대응점을 찾아 입체감을 만든다.</li>
+    </ul>
+    <div class="formula">Z = f·B / d   (rectified stereo, pinhole 모델)</div>
+    <p class="small">Z: 거리, f: 초점거리(px), B: baseline(m), d: disparity(px). 예: f=800 px, B=0.06 m, d=24 px → Z=2 m. disparity가 작을수록(d↓) 먼 물체.</p>
+    <table>
+      <thead><tr><th>Screen disparity</th><th>지각 위치</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Zero disparity</td><td>화면 면에 위치</td></tr>
+        <tr><td class="term">Crossed disparity</td><td>화면 앞 가상 물체</td></tr>
+        <tr><td class="term">Uncrossed disparity</td><td>화면 뒤 가상 물체</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning"><strong>VAC(Vergence–Accommodation Conflict):</strong> vergence(두 눈 시선이 만나는 거리)와 accommodation(초점 거리)이 자연 시야에서는 일치하지만, 고정 초점 stereo에서는 불일치해 피로를 유발할 수 있다.</div>
+
+    <h3>7.3 안경식(Stereoscopic) 방식</h3>
+    <table>
+      <thead><tr><th>방식</th><th>L/R 분리 원리</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Anaglyph</td><td>색 필터로 좌·우 분리</td></tr>
+        <tr><td class="term">Passive polarization</td><td>직교 편광 또는 반대 원편광으로 분리. 해상도·밝기 손실 가능</td></tr>
+        <tr><td class="term">Active shutter</td><td>시간 다중화로 L/R 교대(120 Hz → 눈당 60 fps). 응답속도·flicker·crosstalk 중요</td></tr>
+        <tr><td class="term">HMD</td><td>좌우 전용 광학계 또는 영역 분리</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.4 무안경식(Autostereoscopic)</h3>
+    <table>
+      <thead><tr><th>방식</th><th>원리</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Parallax barrier</td><td>슬릿으로 불필요한 방향의 빛을 차단해 L/R을 인접 픽셀열로 interlace. 개구율 감소로 광손실</td></tr>
+        <tr><td class="term">Lenticular lens</td><td>원통형 렌즈로 픽셀 위치를 출사 방향으로 변환. 차광 손실은 작지만 수차·정렬 중요</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>Viewing zone·crosstalk</strong>: sweet spot(적절히 분리되는 위치), crosstalk = unwanted/intended, view reversal(좌우 뒤바뀌면 깊이 반전).</li>
+      <li><strong>Eye-tracked autostereoscopic</strong>: 카메라로 양안 위치 추정 → view rendering → 관찰자가 움직여도 L/R 추적.</li>
+    </ul>
+
+    <h3>7.5 Multi-view와 공간·각도 해상도</h3>
+    <div class="formula">예: 수평 3840 px, 8 views → 3840/8 = 480 px/view,  16 views → 240 px/view</div>
+    <p class="small">view 수를 늘리면 각도 샘플링은 촘촘해지지만 각 view의 공간 해상도는 떨어진다. 전체 픽셀·렌더링 자원은 제한되어 있다(spatial vs angular resolution trade-off).</p>
+
+    <h3>7.6 Light Field</h3>
+    <ul>
+      <li>빛을 <strong>위치와 진행 방향의 함수</strong>로 표현: L(x, y, θ, φ) = 위치 2D + 방향 2D.</li>
+      <li>일반 2D 패널은 방향별 제어가 제한적. light-field display는 방향별 radiance를 샘플링한다.</li>
+      <li><strong>Two-plane parameterization</strong>: 두 평면 (x,y), (u,v)의 교차점으로 4D 광선을 정의.</li>
+      <li><strong>Integral imaging</strong>: microlens array + elemental image로 방향 정보를 획득·재현.</li>
+      <li>충분히 조밀한 방향 샘플이면 focus cue를 지원해 VAC 완화에 도움. 단, 일반 multi-view가 항상 VAC를 해결하지는 않는다.</li>
+      <li><strong>HPO</strong>(수평 시차 중심) vs full parallax(수평·수직 모두).</li>
+    </ul>
+    <div class="chapter-summary"><strong>요약:</strong> Stereo는 두 눈의 영상 분리, Light field는 위치·방향별 광선 분포 제어, Holography는 복소 파면 재구성이다. 핵심 차이는 시점 샘플링(light field) vs 회절 기반 파면 제어(holography)다.</div>
+  </section>
+
+  <!-- ===================== 8 ===================== -->
+  <section id="casestudy" class="page-break">
+    <h2>8. Vision Pro vs XReal 시스템 비교</h2>
+    <p>같은 AR/MR이라도 설계 철학에 따라 센서 구성이 달라진다. 이 사례는 기말 범위 전체의 결론을 보여준다.</p>
+    <div class="compare avoid-break">
+      <div><h4>Apple Vision Pro</h4><p>eye·hand·head·environment 센싱이 밀접하게 통합된 고성능 MR headset. 고품질 spatial computing에는 멀티모달 센싱이 필요함을 보여준다.</p></div>
+      <div><h4>XReal (Lightweight AR Glasses)</h4><p>무게·전력·발열·연산 제약이 센서 아키텍처를 바꾸는 다른 설계점. 어떤 센싱을 안경에 두고 어떤 것을 companion device에 둘지가 관건.</p></div>
+    </div>
+    <div class="callout key">
+      <ul style="margin:0">
+        <li>센서 수가 많으면 인지(perception)는 좋아지지만 전력·연산이 증가한다.</li>
+        <li>경량 안경은 크기·착용감·배터리 수명을 우선한다.</li>
+        <li><strong>시스템 설계는 센서 개수 경쟁이 아니라 최적화 문제다.</strong></li>
+      </ul>
+    </div>
+
+    <h3>8.1 기말 범위 전체 관통 개념</h3>
+    <ol>
+      <li><strong>소자 → 시스템</strong>: 좋은 패널(MicroLED/OLED)이 곧 좋은 제품은 아니다. 광학계와 눈까지 함께 설계한다.</li>
+      <li><strong>변형 디스플레이</strong>: 발광층보다 전체 stack의 변형·중립면·fill factor·투과 대비 설계가 성패를 가른다.</li>
+      <li><strong>NED 광학</strong>: FoV·PPD·eyebox·효율은 서로 trade-off. waveguide(TIR·EPE)와 pancake(편광·folded path)가 대표.</li>
+      <li><strong>광학엔진·홀로그래피</strong>: 변조(LCoS/MicroLED/LBS)와 CGH, pupil steering으로 깊이·eyebox를 다룬다.</li>
+      <li><strong>Eye tracking·fusion</strong>: PCCR로 gaze 추정, IMU+vision 융합, latency가 품질을 좌우.</li>
+      <li><strong>Depth sensing·LiDAR</strong>: stereo/structured light/iToF/dToF, PD→APD→SPAD.</li>
+      <li><strong>3D 디스플레이</strong>: stereo → autostereoscopic → light field → holography.</li>
+    </ol>
+
+    <h3>8.2 스스로 답해 볼 질문</h3>
+    <ol>
+      <li>MicroLED에서 픽셀을 작게 만들수록 효율이 떨어지는 이유는? passivation이 왜 필요한가?</li>
+      <li>같은 두께의 디스플레이를 더 작은 반경으로 접으면 표면 변형률은 어떻게 변하나? 중립면 설계는 왜 하나?</li>
+      <li>FoV를 넓혔더니 화면이 더 거칠게 느껴진다면, 어떤 지표가 어떻게 변한 것인가?</li>
+      <li>PCCR에서 glint(각막 반사)를 기준점으로 쓰는 이유는?</li>
+      <li>dToF와 iToF의 측정 대상 차이는? SPAD가 APD보다 민감하지만 함께 관리해야 하는 잡음은?</li>
+      <li>stereo 디스플레이가 피로를 유발할 수 있는 이유(VAC)와, light field가 이를 완화할 수 있는 근거는?</li>
+    </ol>
+
+    <div class="callout key"><strong>기말 전체 한 줄 요약:</strong> 인텔리전스 디바이스의 디스플레이·광학·센싱은 모두 패널에서 사람 눈까지의 폐루프 시스템이며, 최종 성능은 단일 소자가 아니라 FoV·효율·지연·전력·착용성을 포함한 system-level 최적화로 결정된다.</div>
+  </section>
+</main>
+</body>
+</html>
