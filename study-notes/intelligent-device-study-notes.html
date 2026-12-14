@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>인텔리전스 디바이스 학습 노트</title>
+  <style>
+    :root {
+      --ink: #17233c;
+      --muted: #526175;
+      --blue: #2458a6;
+      --sky: #edf5ff;
+      --green: #177960;
+      --orange: #c76513;
+      --purple: #6549a8;
+      --line: #cfd9e6;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #eef2f7;
+      color: var(--ink);
+      font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.62;
+    }
+    main {
+      width: min(1020px, calc(100% - 32px));
+      margin: 28px auto 56px;
+      background: var(--paper);
+      padding: 52px 58px 68px;
+      box-shadow: 0 12px 35px rgba(31, 53, 84, .13);
+    }
+    h1, h2, h3, h4 { line-height: 1.3; margin: 0; }
+    h1 { font-size: 29pt; letter-spacing: -1.8px; }
+    h2 {
+      margin-top: 42px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid var(--blue);
+      font-size: 20pt;
+      letter-spacing: -1px;
+    }
+    h3 { margin-top: 27px; font-size: 14pt; color: #163e77; }
+    h4 { margin-top: 18px; font-size: 11.5pt; }
+    p { margin: 9px 0; }
+    ul, ol { margin: 8px 0; padding-left: 22px; }
+    li { margin: 3px 0; }
+    a { color: var(--blue); }
+    .cover {
+      min-height: 330px;
+      padding: 40px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(135deg, #f8fbff 0%, #eef6ff 58%, #f6f1ff 100%);
+    }
+    .eyebrow { color: var(--blue); font-weight: 800; letter-spacing: .08em; font-size: 10pt; }
+    .subtitle { max-width: 710px; margin-top: 14px; color: var(--muted); font-size: 13pt; }
+    .meta { margin-top: 30px; color: var(--muted); font-size: 9.5pt; }
+    .notice {
+      margin: 24px 0 8px;
+      padding: 14px 17px;
+      border-left: 4px solid var(--orange);
+      background: #fff9f3;
+      color: #553719;
+    }
+    .toc {
+      margin-top: 28px;
+      padding: 20px 24px;
+      background: #f6f9fd;
+      border: 1px solid var(--line);
+    }
+    .toc h2 { margin: 0 0 9px; padding: 0; border: 0; font-size: 14pt; }
+    .toc ol { columns: 2; column-gap: 44px; margin: 0; }
+    .toc li { break-inside: avoid; }
+    .callout {
+      margin: 15px 0;
+      padding: 15px 18px;
+      background: var(--sky);
+      border-left: 4px solid var(--blue);
+    }
+    .key { border-left-color: var(--green); background: #effaf7; }
+    .warning { border-left-color: var(--orange); background: #fff8f2; }
+    .small { color: var(--muted); font-size: 9pt; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 11px;
+      margin: 18px 0;
+      align-items: stretch;
+    }
+    .flow > div {
+      position: relative;
+      border: 1.5px solid #aabbd1;
+      border-radius: 10px;
+      padding: 13px 9px;
+      text-align: center;
+      background: white;
+      font-weight: 800;
+    }
+    .flow > div span { display: block; margin-top: 3px; color: var(--muted); font-size: 8.5pt; font-weight: 500; }
+    .flow > div:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -18px;
+      top: 50%;
+      z-index: 1;
+      transform: translateY(-50%);
+      color: var(--blue);
+      font-size: 19pt;
+      font-weight: 800;
+    }
+    .flow .sensor { border-color: #4b80cf; color: #2458a6; }
+    .flow .signal { border-color: #52a38a; color: #177960; }
+    .flow .compute { border-color: #d78947; color: #b45c11; }
+    .flow .output { border-color: #997acb; color: #6549a8; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 9.3pt; }
+    th, td { padding: 9px 10px; border: 1px solid var(--line); vertical-align: top; }
+    th { background: #edf3fa; color: #153b71; font-weight: 800; }
+    tr:nth-child(even) td { background: #fbfcfe; }
+    .term { font-weight: 800; white-space: nowrap; }
+    .formula {
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-radius: 7px;
+      background: #f3f6fa;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 9.5pt;
+    }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
+    .compare > div { padding: 14px 16px; border: 1px solid var(--line); border-radius: 9px; }
+    .compare h4 { margin: 0 0 5px; color: var(--blue); }
+    .checklist { list-style: none; padding: 0; }
+    .checklist li { margin: 7px 0; padding-left: 24px; position: relative; }
+    .checklist li::before { content: "□"; position: absolute; left: 0; color: var(--blue); font-size: 13pt; line-height: 1.3; }
+    .chapter-summary {
+      margin-top: 21px;
+      padding: 16px 18px;
+      border: 1px solid #b7d2c8;
+      border-radius: 8px;
+      background: #f4fbf8;
+    }
+    .chapter-summary strong { color: var(--green); }
+    .page-break { break-before: page; page-break-before: always; }
+    .avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    @media (max-width: 720px) {
+      main { width: 100%; margin: 0; padding: 30px 20px 50px; box-shadow: none; }
+      h1 { font-size: 24pt; }
+      .toc ol { columns: 1; }
+      .flow { grid-template-columns: 1fr; gap: 20px; }
+      .flow > div:not(:last-child)::after { right: 50%; top: auto; bottom: -24px; transform: translateX(50%) rotate(90deg); }
+      .compare { grid-template-columns: 1fr; }
+      table { font-size: 8.7pt; }
+    }
+    @media print {
+      @page { size: A4; margin: 14mm 13mm 16mm; }
+      body { background: white; font-size: 9.4pt; line-height: 1.5; }
+      main { width: auto; margin: 0; padding: 0; box-shadow: none; }
+      .cover { min-height: 250mm; break-after: page; page-break-after: always; }
+      h2 { margin-top: 27px; font-size: 18pt; }
+      h3 { margin-top: 19px; }
+      .toc { break-after: page; page-break-after: always; }
+      a { text-decoration: none; color: inherit; }
+      table { font-size: 8.2pt; }
+      th, td { padding: 6px 7px; }
+      .flow > div { padding: 8px 6px; }
+      .flow > div:not(:last-child)::after { right: -15px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="cover">
+    <div class="eyebrow">DSPM40040 · INTELLIGENT DEVICES</div>
+    <h1>인텔리전스 디바이스<br>학습 노트</h1>
+    <p class="subtitle">센서, 신호 처리, 컴퓨팅, 디스플레이와 시스템 통합을 하나의 신호 흐름으로 정리한 출력용 요약본</p>
+    <p class="meta">강의자료 기반 정리 · 각 주차의 앞부분 ‘최신 기사 공유’만 제외하고, 뒤이어 진행된 강의 내용은 모두 포함</p>
+  </header>
+
+  <aside class="notice">
+    <strong>범위 안내.</strong> 각 주차는 앞부분의 “최신 기사 공유”와 그 뒤의 강의 내용으로 구성되어 있다. 이 문서는 <strong>최신 기사 공유 슬라이드만 제외</strong>하고, 9/10~10/13의 뒤쪽 강의 내용을 모두 포함한다. 정신건강 특강만 과목 범위와 무관하여 제외했다.
+  </aside>
+
+  <section class="callout key avoid-break">
+    <h3 style="margin-top:0">주차별 강의 범위</h3>
+    <table>
+      <thead><tr><th>날짜</th><th>기사 공유 뒤의 강의 주제</th><th>이 노트의 위치</th></tr></thead>
+      <tbody>
+        <tr><td class="term">9/10</td><td>Intelligent Device 개요, Sense–Process–Decide–Act, 기기 사례</td><td>1장</td></tr>
+        <tr><td class="term">9/15</td><td>System Architecture, AFE/ADC, processor, display pipeline</td><td>2장</td></tr>
+        <tr><td class="term">9/17</td><td>System integration, sensor fusion, latency, power</td><td>9장</td></tr>
+        <tr><td class="term">10/1</td><td>Sensor 기본, 성능 지표, optical sensor와 image sensor</td><td>3~4장</td></tr>
+        <tr><td class="term">10/6</td><td>Temperature, pressure, gas, proximity, ToF, bio sensor</td><td>5~7장</td></tr>
+        <tr><td class="term">10/8</td><td>야외용 Smart Glasses mini design exercise</td><td>10장</td></tr>
+        <tr><td class="term">10/13</td><td>Motion sensing: accelerometer, gyroscope, IMU, fusion</td><td>8장</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <nav class="toc">
+    <h2>목차</h2>
+    <ol>
+      <li><a href="#overview">인텔리전스 디바이스 개요</a></li>
+      <li><a href="#architecture">시스템 아키텍처와 신호 흐름</a></li>
+      <li><a href="#spec">센서의 성능 지표</a></li>
+      <li><a href="#optical">광 센서와 카메라</a></li>
+      <li><a href="#temperature">온도·압력 센서</a></li>
+      <li><a href="#gas">가스·근접·거리 센서</a></li>
+      <li><a href="#bio">바이오 센서</a></li>
+      <li><a href="#motion">모션 센싱과 IMU</a></li>
+      <li><a href="#integration">시스템 통합, 지연, 전력</a></li>
+      <li><a href="#devices">기기별 적용과 최종 점검</a></li>
+      <li><a href="#presentations">학생 기사·연구 발표 정리</a></li>
+    </ol>
+  </nav>
+
+  <section id="overview">
+    <h2>1. 인텔리전스 디바이스 개요</h2>
+    <p><strong>인텔리전스 디바이스</strong>는 센서 하나나 AI 칩 하나가 아니라, 현실을 측정하고 해석·판단한 뒤 사용자 또는 환경에 반응하는 <strong>통합 하드웨어 시스템</strong>이다.</p>
+    <div class="flow avoid-break">
+      <div class="sensor">SENSE<span>환경·사용자 상태 측정</span></div>
+      <div class="signal">PROCESS<span>신호 정리·특징 추출</span></div>
+      <div class="compute">DECIDE<span>규칙·모델·AI로 판단</span></div>
+      <div class="output">ACT / OUTPUT<span>화면·소리·진동·동작</span></div>
+    </div>
+
+    <h3>대표 기기 네 종류</h3>
+    <table>
+      <thead><tr><th>기기</th><th>대표 입력(Sense)</th><th>핵심 처리·판단</th><th>출력과 핵심 제약</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Smartphone</td><td>camera, microphone, touch, IMU, 조도·근접 센서</td><td>AP의 CPU/GPU/NPU, ISP; 얼굴·물체 인식, 자동 밝기, 화면 방향 판단</td><td>OLED, speaker, haptic; 다목적 성능과 배터리의 균형</td></tr>
+        <tr><td class="term">Wearable</td><td>PPG, ECG, IMU, 온도 센서</td><td>저전력 프로세서; 생체 신호와 운동 상태 분석</td><td>소형 display/haptic; 항상 착용, 저전력, 피부 접촉이 중요</td></tr>
+        <tr><td class="term">Vehicle</td><td>camera, radar, LiDAR, ultrasonic, GNSS/IMU</td><td>주변 객체·차선·거리·차량 움직임 분석, ADAS 판단</td><td>steering/braking/acceleration 및 cluster/HUD; 안전성과 신뢰성 우선</td></tr>
+        <tr><td class="term">AR/VR</td><td>camera, IMU, depth, eye tracking</td><td>head/hand tracking, 공간 매핑, rendering</td><td>near-eye display, audio/haptic; 공간 인식과 초저지연이 핵심</td></tr>
+      </tbody>
+    </table>
+
+    <h3>위치와 연결성: GNSS</h3>
+    <p><strong>GNSS = Global Navigation Satellite System.</strong> GPS뿐 아니라 Galileo, GLONASS, BeiDou 등을 아우르는 위성항법 시스템의 총칭이다. 스마트폰·차량은 GNSS로 위치·속도·시간 정보를 얻고, IMU·camera·barometer 등과 fusion하여 위치 추정의 안정성을 높일 수 있다.</p>
+
+    <div class="chapter-summary"><strong>핵심:</strong> 같은 Sense–Process–Decide–Act 구조를 갖더라도, 각 기기는 필요한 센서·출력·전력·지연 요구조건이 다르다.</div>
+  </section>
+
+  <section id="architecture" class="page-break">
+    <h2>2. 9/15 — 시스템 아키텍처와 신호 흐름</h2>
+    <p><strong>System Architecture</strong>는 하나의 기기를 기능별 HW block으로 나누고, 그 사이의 데이터·전력·제어 흐름을 나타낸 구조다. 제품이 달라도 “무엇을 재는가 → 어떤 신호인가 → 어디서 처리하는가 → 무엇으로 출력하는가”를 따라가면 공통 구조를 읽을 수 있다.</p>
+
+    <div class="flow avoid-break">
+      <div class="sensor">SENSOR<span>Physical → electrical</span></div>
+      <div class="signal">AFE / ADC<span>Condition + digitize</span></div>
+      <div class="compute">PROCESSOR<span>CPU · GPU · NPU</span></div>
+      <div class="output">OUTPUT<span>Display · actuator</span></div>
+    </div>
+    <p class="small">Memory, connectivity, power는 위 네 block 전체를 지원한다.</p>
+
+    <h3>2.1 입력과 센서</h3>
+    <ul>
+      <li><strong>Sensor</strong>: 빛, 온도, 압력, 소리, 움직임, 생체 변화 같은 물리·화학·생체 정보를 전기 신호로 바꾸는 입력 인터페이스.</li>
+      <li><strong>Transducer</strong>: 한 형태의 에너지 또는 물리량을 다른 형태로 바꾸는 모든 변환기. Sensor는 측정용 transducer이고, actuator는 전기 입력을 물리적 출력으로 바꾸는 transducer다.</li>
+      <li>센서의 출력은 voltage, current, resistance, capacitance, frequency 또는 디지털 데이터 등으로 나타날 수 있다.</li>
+    </ul>
+
+    <h3>2.2 AFE와 ADC</h3>
+    <table>
+      <thead><tr><th>용어</th><th>풀네임</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td class="term">AFE</td><td>Analog Front-End</td><td>센서의 작은 아날로그 신호를 증폭하고, 잡음을 필터링하며, bias/reference를 설정해 processor가 읽기 좋은 상태로 만든다.</td></tr>
+        <tr><td class="term">ADC</td><td>Analog-to-Digital Converter</td><td>연속적인 전압 또는 전류를 이산적인 디지털 숫자로 바꾼다. 12-bit ADC는 2¹² = 4096개의 level로 입력 범위를 나눈다.</td></tr>
+        <tr><td class="term">TIA</td><td>Transimpedance Amplifier</td><td>photodiode처럼 전류를 내는 센서의 미세한 전류를 전압으로 변환하는 증폭기다.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>주의:</strong> bit 수가 높은 ADC가 항상 더 좋은 시스템을 뜻하지는 않는다. 센서 자체의 noise, AFE, input range와 필요한 응답 속도까지 함께 고려해야 한다.</div>
+
+    <h3>2.3 디지털 센서 인터페이스</h3>
+    <p>모든 센서가 외부로 아날로그 신호를 내는 것은 아니다. 많은 digital sensor는 내부에 AFE와 ADC를 포함하고, processor가 register를 읽는 방식으로 데이터를 전달한다.</p>
+    <table>
+      <thead><tr><th>인터페이스</th><th>풀네임</th><th>용도 요약</th></tr></thead>
+      <tbody>
+        <tr><td class="term">I²C</td><td>Inter-Integrated Circuit</td><td>짧은 거리에서 여러 저속 주변장치를 연결할 때 널리 사용한다.</td></tr>
+        <tr><td class="term">SPI</td><td>Serial Peripheral Interface</td><td>상대적으로 빠른 직렬 통신이 필요한 센서·메모리 등에 사용한다.</td></tr>
+        <tr><td class="term">UART</td><td>Universal Asynchronous Receiver-Transmitter</td><td>비동기 직렬 통신 방식이다.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>2.4 처리, 판단, 출력</h3>
+    <table>
+      <thead><tr><th>block</th><th>주 역할</th><th>예시</th></tr></thead>
+      <tbody>
+        <tr><td class="term">MCU / CPU</td><td>제어와 범용 계산</td><td>센서 관리, 운영체제·앱 실행, 규칙 기반 판단</td></tr>
+        <tr><td class="term">GPU</td><td>그래픽과 대규모 병렬 연산</td><td>AR/VR rendering, 화면 그래픽</td></tr>
+        <tr><td class="term">NPU</td><td>신경망 추론에 특화</td><td>객체 탐지, 얼굴 인식, segmentation</td></tr>
+        <tr><td class="term">ISP</td><td>Image Signal Processor</td><td>raw image의 demosaicing, white balance, noise reduction, HDR</td></tr>
+        <tr><td class="term">Output / Actuator</td><td>계산 결과를 사용자·현실에 전달</td><td>display, speaker, haptic, motor, optical actuator</td></tr>
+      </tbody>
+    </table>
+    <p>좋은 설계의 기준은 어떤 processor가 “더 좋은가”가 아니라, <strong>어떤 작업을 어떤 block에서 처리하는 것이 전력·지연·성능 면에서 가장 효율적인가</strong>다.</p>
+
+    <h3>2.5 Decision과 Feedback</h3>
+    <table>
+      <thead><tr><th>판단 방식</th><th>핵심 개념</th><th>예시</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Rule-based</td><td>threshold, state machine, control logic</td><td>조도가 일정 기준보다 낮으면 화면 밝기 조절</td></tr>
+        <tr><td class="term">Model-based</td><td>filtering, estimation, sensor fusion</td><td>accelerometer와 gyroscope로 자세 추정</td></tr>
+        <tr><td class="term">AI-based</td><td>classification, detection, segmentation, prediction</td><td>camera image에서 얼굴·물체·차선 인식</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Open-loop</strong>는 output 결과를 다시 측정하지 않고 동작한다. <strong>Closed-loop</strong>는 sensor feedback으로 output을 계속 보정한다. AR/VR tracking, motor control, adaptive display는 sensing과 output update가 반복되는 closed-loop system이다.</p>
+
+    <h3>2.6 Display pipeline</h3>
+    <div class="formula">Application / AI result → graphics / rendering → frame buffer → display interface → panel</div>
+    <ul>
+      <li><strong>Display controller</strong>는 timing과 data transmission을 관리한다.</li>
+      <li><strong>Panel driver</strong>는 pixel에 필요한 voltage/current를 인가한다.</li>
+      <li>LCD, OLED, MicroLED는 pixel을 구동하는 방식이 서로 다르다.</li>
+      <li>resolution, refresh rate, latency, power는 서로 연결된 시스템 변수다.</li>
+    </ul>
+  </section>
+
+  <section id="spec" class="page-break">
+    <h2>3. 10/1 — 센서의 성능 지표와 광 센서</h2>
+    <p>센서는 “값을 읽는다”만으로 평가하지 않는다. 작은 변화를 얼마나 잘 구분하는지, 어느 범위까지 재는지, 얼마나 빠르고 안정적인지가 함께 중요하다.</p>
+
+    <h3>3.1 센서의 분류와 Transfer Function</h3>
+    <table>
+      <thead><tr><th>분류 기준</th><th>구분</th><th>예시</th></tr></thead>
+      <tbody>
+        <tr><td class="term">측정 대상</td><td>optical / thermal / mechanical / chemical / biological</td><td>카메라, 온도 센서, 가속도계, 가스 센서, PPG</td></tr>
+        <tr><td class="term">출력 형태</td><td>analog / digital</td><td>전압·전류·저항·정전용량 / I²C·SPI 데이터</td></tr>
+        <tr><td class="term">에너지 사용</td><td>passive / active sensing</td><td>주변 빛을 읽는 조도 센서 / LED·IR을 쏘는 ToF·근접 센서</td></tr>
+        <tr><td class="term">접촉 방식</td><td>contact / non-contact</td><td>피부 전극 ECG / 카메라·ToF</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">Physical input x → Sensor → Electrical output y = f(x) → Processor</div>
+    <p>이 input–output 관계를 <strong>transfer function</strong>이라고 한다. 실제 sensor에서는 sensitivity, range, linearity, hysteresis, drift가 이 관계를 결정한다.</p>
+
+    <table>
+      <thead><tr><th>지표</th><th>뜻</th><th>기억할 점</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Sensitivity</td><td>입력 변화에 대해 출력이 얼마나 크게 변하는가. Sensitivity = ΔOutput / ΔInput</td><td>작은 변화를 보기 유리하지만 noise와 dynamic range도 함께 봐야 한다.</td></tr>
+        <tr><td class="term">Range</td><td>정상적으로 측정할 수 있는 최소~최대 입력 범위</td><td>예: accelerometer의 ±2 g, ±16 g 범위</td></tr>
+        <tr><td class="term">Dynamic range</td><td>가장 작은 유효 신호부터 포화 전의 가장 큰 신호까지의 범위</td><td>대략 saturation level / minimum detectable signal로 이해한다.</td></tr>
+        <tr><td class="term">Resolution</td><td>구별할 수 있는 가장 작은 입력 변화</td><td>세밀하게 구별하는 능력이며, accuracy와 다르다.</td></tr>
+        <tr><td class="term">Accuracy</td><td>측정값이 실제값에 얼마나 가까운가</td><td>calibration은 systematic error를 줄여 accuracy 향상에 도움을 준다.</td></tr>
+        <tr><td class="term">Precision</td><td>반복 측정값끼리 얼마나 가까운가</td><td>반복성의 개념이다. precision이 높아도 bias가 있으면 accuracy는 낮을 수 있다.</td></tr>
+        <tr><td class="term">Linearity</td><td>입력–출력 관계가 이상적인 직선에 얼마나 가까운가</td><td>해석과 보정이 쉬워진다.</td></tr>
+        <tr><td class="term">Hysteresis</td><td>같은 입력이라도 입력이 증가 중인지 감소 중인지에 따라 출력이 달라지는 현상</td><td>화면 회전 등에서 잦은 전환을 막는 제어 개념으로도 활용된다.</td></tr>
+        <tr><td class="term">Drift</td><td>시간·온도 등에 따라 output이 서서히 변하는 현상</td><td>장기 안정성, 온도 보상, calibration이 필요하다.</td></tr>
+        <tr><td class="term">Noise / SNR</td><td>원치 않는 신호 / Signal-to-Noise Ratio</td><td>작은 bio signal, 저조도 optical sensing에서 특히 중요하다.</td></tr>
+        <tr><td class="term">Response time</td><td>입력 변화 후 output이 안정적으로 반응하는 데 걸리는 시간</td><td>물리적 반응 속도다.</td></tr>
+        <tr><td class="term">Bandwidth</td><td>센서가 추적할 수 있는 신호 frequency 범위</td><td>빠른 motion tracking에는 높은 bandwidth가 필요하다.</td></tr>
+        <tr><td class="term">Sampling rate</td><td>1초에 신호를 몇 번 읽는가</td><td>sensor bandwidth와 application 요구에 맞춘다.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="compare avoid-break">
+      <div><h4>Resolution vs Accuracy</h4><p>resolution은 작은 변화의 <strong>구별 능력</strong>, accuracy는 실제값에 대한 <strong>정확성</strong>이다. 높은 resolution이 높은 accuracy를 보장하지 않는다.</p></div>
+      <div><h4>Response time vs Sampling rate</h4><p>response time은 센서 자체의 <strong>물리적 반응</strong>, sampling rate는 그 신호를 <strong>얼마나 자주 읽는지</strong>다. 둘은 구분해야 한다.</p></div>
+    </div>
+    <div class="callout key"><strong>센서 선택 질문:</strong> 무엇을 측정하는가? 얼마나 작은 변화를 봐야 하는가? 필요한 범위와 속도는? power·size·cost·calibration·환경 조건은 어떤가?</div>
+  </section>
+
+  <section id="optical" class="page-break">
+    <h2>4. 광 센서와 카메라</h2>
+    <p>광 센서는 빛을 전기 신호로 바꾸는 센서다. 주변 밝기, 근접, 거리, PPG, 카메라처럼 다양한 기능의 기반이 된다.</p>
+
+    <h3>4.1 Photodiode</h3>
+    <div class="flow avoid-break">
+      <div class="sensor">LIGHT<span>photon input</span></div>
+      <div class="signal">PHOTODIODE<span>optical → current</span></div>
+      <div class="signal">TIA / ADC<span>current → digital value</span></div>
+      <div class="compute">PROCESSOR<span>lux / signal interpretation</span></div>
+    </div>
+    <ul>
+      <li>빛이 반도체에 흡수되면 <strong>electron–hole pair</strong>가 생성되고, 그 결과 <strong>photocurrent</strong>가 흐른다.</li>
+      <li>일반적으로 입사 optical power가 커질수록 photocurrent도 증가한다.</li>
+      <li>활용: ambient light sensor, optical proximity sensor, PPG, optical receiver.</li>
+    </ul>
+
+    <h3>4.2 Image sensor</h3>
+    <div class="flow avoid-break">
+      <div class="sensor">LENS<span>장면을 image plane에 형성</span></div>
+      <div class="signal">PIXEL ARRAY<span>pixel마다 photo-conversion</span></div>
+      <div class="signal">READOUT / ADC<span>digital image 생성</span></div>
+      <div class="compute">ISP / AI<span>영상 보정·장면 해석</span></div>
+    </div>
+    <p>Image sensor는 photodiode 하나가 아니라, photodiode를 수많은 <strong>pixel</strong>로 배열해 위치별 빛의 양을 읽는 장치다.</p>
+    <table>
+      <thead><tr><th>구분</th><th>핵심 구조</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td class="term">CCD</td><td>Charge-Coupled Device</td><td>생성된 charge를 순차적으로 이동시켜 readout한다.</td></tr>
+        <tr><td class="term">CMOS</td><td>Complementary Metal-Oxide-Semiconductor</td><td>pixel/column 단위의 integrated readout circuit을 사용한다. 높은 integration, 낮은 power, 빠른 readout 및 on-chip 기능 확장에 유리해 mobile·automotive camera에서 널리 쓰인다.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>4.3 Image sensor 핵심 성능</h3>
+    <ul>
+      <li><strong>Pixel size</strong>: sensitivity, resolution, optics와 연결된다.</li>
+      <li><strong>Resolution</strong>: 공간적으로 장면을 얼마나 세밀하게 sampling하는가.</li>
+      <li><strong>Frame rate</strong>: 시간적으로 장면을 얼마나 자주 획득하는가.</li>
+      <li><strong>Dynamic range</strong>: 어두운 영역과 밝은 영역을 함께 표현하는 능력.</li>
+      <li><strong>Quantum efficiency, noise, rolling shutter</strong>도 실제 image quality와 인식 성능에 영향을 준다.</li>
+    </ul>
+
+    <h3>4.4 Rolling shutter와 Global shutter</h3>
+    <table>
+      <thead><tr><th>방식</th><th>노출/readout</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Rolling shutter</td><td>row별로 서로 다른 시점에 exposure/readout</td><td>빠르게 움직이는 장면에서 geometric distortion이 생길 수 있다.</td></tr>
+        <tr><td class="term">Global shutter</td><td>모든 pixel을 거의 같은 시점에 exposure</td><td>motion tracking, machine vision, automotive처럼 timing이 중요한 목적에 유리하다.</td></tr>
+      </tbody>
+    </table>
+    <div class="chapter-summary"><strong>스마트폰 카메라 신호 흐름:</strong> CMOS sensor의 raw image → ISP의 demosaicing·white balance·noise reduction·HDR → NPU/AI의 인식 → autofocus·exposure·portrait mode·최종 display/app 출력.</div>
+  </section>
+
+  <section id="temperature" class="page-break">
+    <h2>5. 10/6 — 온도·압력·가스·근접·바이오 센서</h2>
+    <h3>5.1 온도 센서</h3>
+    <p>온도 센서는 온도 변화에 따라 material의 electrical property가 달라지는 현상을 이용한다. battery, processor, wearable skin temperature, industrial monitoring 등에서 사용한다.</p>
+    <table>
+      <thead><tr><th>종류</th><th>원리</th><th>특징</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Thermistor</td><td>온도에 따라 resistance가 크게 바뀌는 resistor</td><td>높은 sensitivity와 간단한 회로가 장점. 비선형 특성 때문에 calibration/linearization이 필요하다.</td></tr>
+        <tr><td class="term">NTC</td><td>Negative Temperature Coefficient</td><td>온도가 올라갈수록 resistance가 감소한다.</td></tr>
+        <tr><td class="term">PTC</td><td>Positive Temperature Coefficient</td><td>온도가 올라갈수록 resistance가 증가한다.</td></tr>
+        <tr><td class="term">RTD</td><td>Resistance Temperature Detector</td><td>금속 resistance의 온도 의존성을 이용한다. 안정성과 accuracy가 높은 편이다.</td></tr>
+        <tr><td class="term">Thermocouple</td><td>열전대</td><td>서로 다른 두 금속 접점의 온도 차이가 voltage를 만드는 현상을 이용한다. 넓은 temperature range에 유리하며 cold-junction compensation이 필요할 수 있다.</td></tr>
+        <tr><td class="term">Semiconductor IC sensor</td><td>PN junction / transistor의 temperature-dependent characteristic</td><td>sensing + ADC + digital interface 통합이 가능해 processor·battery thermal monitoring에 적합하다.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.2 압력 센서</h3>
+    <p>압력은 Force / Area다. pressure sensor는 압력이 diaphragm을 변형시키고, 그 기계적 변형을 resistance 또는 capacitance 변화로 읽는다.</p>
+    <div class="compare avoid-break">
+      <div><h4>Capacitive pressure sensor</h4><p>pressure → diaphragm deflection → 전극 간 gap d 감소 → capacitance C 증가. 기본 관계는 C = εA/d이다.</p><p>유연 전극과 고정 전극의 정전용량 변화를 readout circuit이 pressure 값으로 바꾼다.</p></div>
+      <div><h4>Piezoresistive pressure sensor</h4><p>pressure → diaphragm strain → piezoresistor의 resistance 변화 → voltage output.</p><p>Wheatstone bridge가 작은 resistance 변화를 전압으로 읽기 좋게 만든다.</p></div>
+    </div>
+    <ul>
+      <li><strong>Absolute / Gauge / Differential pressure</strong>처럼 무엇을 기준으로 재는지 구분한다.</li>
+      <li>MEMS pressure sensor는 mechanical deformation을 electrical change로 바꾸는 대표 사례다.</li>
+      <li>barometer는 대기압 변화를 이용해 상대적인 altitude 변화를 추정한다. 날씨 변화도 영향을 주므로 단독 absolute altitude에는 한계가 있고, sensor fusion이 도움이 된다.</li>
+    </ul>
+  </section>
+
+  <section id="gas" class="page-break">
+    <h2>6. 가스·근접·거리 센서</h2>
+    <h3>6.1 가스 센서</h3>
+    <p>가스 센서는 목표 gas의 존재 또는 농도를 electrical signal로 변환한다. sensitivity뿐 아니라 <strong>selectivity</strong>, 즉 다른 물질보다 목표 gas에 선택적으로 반응하는 능력이 매우 중요하다.</p>
+    <table>
+      <thead><tr><th>구분</th><th>핵심 원리</th><th>설계 시 고려점</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Metal-oxide</td><td>gas adsorption에 의해 sensing material의 resistance가 변한다.</td><td>heater가 필요하면 power가 증가할 수 있다. 온도·습도·다른 gas에 의한 cross-sensitivity와 calibration이 중요하다.</td></tr>
+        <tr><td class="term">Electrochemical</td><td>목표 물질과 관련된 전기화학 반응을 전기 신호로 읽는다.</td><td>목표 gas, 수명, 환경 조건을 고려한다.</td></tr>
+        <tr><td class="term">Optical</td><td>빛의 흡수·반사·스펙트럼 변화를 이용한다.</td><td>광원, 광경로, detector와 보정이 필요하다.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout warning"><strong>안전 관련 개념:</strong> 가스 측정은 가연성·독성·질식성 등 위험 유형과 관련될 수 있다. 이 과목의 핵심은 위험성을 판단하는 것이 아니라, 목표 물질의 존재·농도를 신뢰성 있게 감지하도록 sensor의 selectivity와 환경 보정을 설계하는 데 있다.</div>
+
+    <h3>6.2 근접 센서</h3>
+    <p>근접 센서는 물체의 존재 또는 가까움을 비접촉 방식으로 감지한다. 항상 정확한 거리가 필요한 것은 아니며, 단순한 <strong>presence detection</strong>이 목적일 수 있다.</p>
+    <div class="flow avoid-break">
+      <div class="sensor">IR LED<span>빛 방출</span></div>
+      <div class="sensor">OBJECT<span>빛 반사</span></div>
+      <div class="signal">PHOTODIODE<span>반사광 감지</span></div>
+      <div class="compute">DECISION<span>near / far</span></div>
+    </div>
+    <p>스마트폰 통화 중 얼굴이 가까워졌을 때 화면을 끄는 기능이 대표적이다. Optical IR, capacitive, ultrasonic 등의 방식이 있으며, target material, ambient light, power 조건에 따라 선택한다.</p>
+
+    <h3>6.3 ToF 거리 센서</h3>
+    <p><strong>ToF = Time of Flight</strong>. 빛을 방출한 뒤 되돌아오는 시간 또는 phase 정보를 이용해 거리를 추정한다.</p>
+    <div class="formula">Distance ≈ c × Δt / 2</div>
+    <ul>
+      <li><strong>Direct ToF</strong>: 왕복 시간 Δt를 직접 이용한다.</li>
+      <li><strong>Indirect ToF</strong>: 변조된 빛의 phase 정보를 이용한다.</li>
+      <li>활용: depth sensing, autofocus, gesture, AR/VR, robotics.</li>
+      <li>ambient light, reflectivity, multipath는 오차 원인이 될 수 있다.</li>
+    </ul>
+    <table>
+      <thead><tr><th>센서</th><th>주로 주는 정보</th><th>핵심 목적</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Proximity</td><td>가까운 물체의 존재 여부</td><td>near/far 같은 간단한 판단</td></tr>
+        <tr><td class="term">ToF</td><td>물체까지의 depth/distance</td><td>직접적인 거리 정보</td></tr>
+        <tr><td class="term">Camera</td><td>풍부한 2D appearance·semantic information</td><td>물체·장면의 인식과 해석</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="bio" class="page-break">
+    <h2>7. 바이오 센서</h2>
+    <p>Bio sensor는 생체 현상 또는 biomarker를 측정 가능한 signal로 바꾼다. wearable에서는 signal quality, skin contact, motion artifact가 특히 중요하다.</p>
+    <table>
+      <thead><tr><th>용어</th><th>풀네임</th><th>무엇을 측정하는가</th><th>원리</th></tr></thead>
+      <tbody>
+        <tr><td class="term">PPG</td><td>Photoplethysmography</td><td>혈액량 변화와 pulse-related information</td><td>LED가 피부에 빛을 비추고, 혈액량 변화에 따른 반사/흡수 변화가 photodiode에 들어오는 것을 읽는다.</td></tr>
+        <tr><td class="term">ECG</td><td>Electrocardiogram</td><td>심장의 electrical activity</td><td>피부 전극으로 심장 활동에 따른 미세 전압 차이를 읽는다.</td></tr>
+        <tr><td class="term">EEG</td><td>Electroencephalography</td><td>뇌의 electrical activity</td><td>두피 등의 전극을 통해 뇌 전기 신호를 읽는다.</td></tr>
+        <tr><td class="term">EMG</td><td>Electromyography</td><td>근육의 electrical activity</td><td>근육 수축 관련 전기 신호를 전극으로 읽는다.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.1 PPG 신호 흐름</h3>
+    <div class="flow avoid-break">
+      <div class="sensor">LED + PD<span>피부에 빛 조사·반사광 감지</span></div>
+      <div class="signal">TIA / AFE<span>미세 전류 증폭·filter</span></div>
+      <div class="signal">ADC<span>digital waveform</span></div>
+      <div class="compute">PROCESSOR<span>heart-rate estimation</span></div>
+    </div>
+    <ul>
+      <li>심장 박동에 따라 혈관 내 blood volume이 변하고, 그에 따라 빛의 흡수와 반사량이 변한다.</li>
+      <li>PPG는 광학 방식, ECG는 전기적 방식이다. 둘 다 heart rate 관련 정보를 줄 수 있지만 측정 원리는 다르다.</li>
+      <li>손목이 움직이면 motion artifact가 생길 수 있으므로, wearable은 종종 <strong>PPG + IMU</strong>를 함께 사용한다.</li>
+    </ul>
+    <div class="chapter-summary"><strong>Smartwatch의 예:</strong> PPG/ECG가 생체 signal을 받고, IMU가 움직임 문맥을 제공하며, processor가 sensor fusion과 알고리즘을 수행한 뒤 health information을 display 또는 haptic으로 전달한다.</div>
+  </section>
+
+  <section id="motion" class="page-break">
+    <h2>8. 10/13 — 모션 센싱과 IMU</h2>
+    <h3>8.1 위치·속도·가속도·각속도</h3>
+    <table>
+      <thead><tr><th>물리량</th><th>뜻</th><th>관계</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Position, x</td><td>위치</td><td>시간에 따라 변하면 velocity가 생긴다.</td></tr>
+        <tr><td class="term">Velocity, v</td><td>속도</td><td>v = dx/dt</td></tr>
+        <tr><td class="term">Acceleration, a</td><td>속도의 변화율</td><td>a = dv/dt</td></tr>
+        <tr><td class="term">Angular velocity, ω</td><td>회전 속도</td><td>ω = dθ/dt</td></tr>
+      </tbody>
+    </table>
+    <p>가속도를 한 번 적분하면 velocity, 다시 적분하면 position을 추정할 수 있다. 그러나 작은 bias도 적분을 거치며 점점 커지므로, IMU만으로 장시간 정확한 위치를 얻기 어렵다.</p>
+
+    <h3>8.2 3-DoF와 6-DoF</h3>
+    <table>
+      <thead><tr><th>개념</th><th>구성</th><th>의미</th></tr></thead>
+      <tbody>
+        <tr><td class="term">3-DoF</td><td>roll, pitch, yaw</td><td>회전 3자유도만 추적한다.</td></tr>
+        <tr><td class="term">6-DoF</td><td>위치 x/y/z + 회전 roll/pitch/yaw</td><td>병진 이동과 회전을 모두 다룬다.</td></tr>
+        <tr><td class="term">6-axis IMU</td><td>3축 accelerometer + 3축 gyroscope</td><td>6-DoF 위치 추적과 다르다. IMU가 직접 제공하는 것은 가속도와 각속도다.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>8.3 Accelerometer</h3>
+    <table>
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="term">측정량</td><td>엄밀히는 <strong>specific force(비력)</strong>로, 중력 그 자체가 아니라 센서가 지지·밀림으로 느끼는 비중력 가속도다. 정지 상태에서는 중력에 대응하는 약 1 g가 나타나며, 운동 중에는 선형 가속 성분이 이 출력에 섞여 tilt 판단을 어렵게 한다.</td></tr>
+        <tr><td class="term">MEMS 구조</td><td>suspended proof mass와 spring, fixed/movable electrode로 구성된다.</td></tr>
+        <tr><td class="term">동작 원리</td><td>기기가 가속하면 proof mass가 관성 때문에 패키지에 대해 상대적으로 움직인다. 이 변위가 전극 간 capacitance 변화가 되고, AFE와 ADC가 digital acceleration 값으로 바꾼다.</td></tr>
+        <tr><td class="term">장점과 한계</td><td>중력 방향을 이용해 장기적인 roll/pitch 기준을 잡는 데 유리하다. 하지만 움직이는 동안 선형 가속도와 중력 성분이 섞여 tilt 판단 오차가 생길 수 있다.</td></tr>
+      </tbody>
+    </table>
+    <div class="formula">가속도 → proof mass 상대 변위 → capacitance 변화 → AFE / ADC → digital acceleration</div>
+    <p><strong>Full-scale range</strong>는 ±2 g, ±4 g, ±8 g, ±16 g 등으로 설정한다. 작은 범위는 미세 움직임에 유리할 수 있고, 큰 범위는 강한 충격에서 saturation을 막는다. range, noise, bandwidth, effective resolution을 함께 비교한다.</p>
+
+    <h3>8.4 Gyroscope</h3>
+    <table>
+      <thead><tr><th>항목</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td class="term">측정량</td><td>각속도 ωx, ωy, ωz. 단위는 °/s 또는 rad/s다.</td></tr>
+        <tr><td class="term">MEMS 원리</td><td>proof mass를 한 방향으로 진동시키고, 기기가 회전할 때 발생하는 <strong>Coriolis force</strong>로 수직 방향의 미세 변위를 만든다. 이 변위를 전기 신호로 읽어 각속도를 계산한다.</td></tr>
+        <tr><td class="term">장점</td><td>빠른 회전 변화 추적에 적합하다.</td></tr>
+        <tr><td class="term">한계</td><td>정지해도 0이 아닐 수 있는 zero-rate output, 온도 변화, bias가 있다. 각속도를 적분해 각도를 구하면 drift가 누적된다.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><strong>중요:</strong> Gyroscope의 직접 출력은 각도가 아니라 <strong>각속도</strong>다. 각도는 시간 적분으로 추정하기 때문에 bias가 있으면 시간이 지날수록 오차가 커진다.</div>
+
+    <h3>8.5 IMU와 Sensor fusion</h3>
+    <p><strong>IMU = Inertial Measurement Unit.</strong> 일반적인 6-axis IMU는 3축 accelerometer와 3축 gyroscope로 구성된다. 9-axis 구성에서는 3축 magnetometer가 더해질 수 있다.</p>
+    <table>
+      <thead><tr><th>센서</th><th>강점</th><th>약점</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Accelerometer</td><td>정지·저속 상태에서 중력 기반 roll/pitch 기준 제공</td><td>동적 가속이 크면 중력과 구분이 어려움</td></tr>
+        <tr><td class="term">Gyroscope</td><td>짧은 시간의 빠른 회전 변화 추적</td><td>적분 시 bias와 drift 누적</td></tr>
+        <tr><td class="term">Magnetometer</td><td>방향 기준을 보완할 수 있음</td><td>주변 자성체의 영향을 받을 수 있음</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Sensor fusion</strong>은 서로 다른 센서의 장점을 결합해 더 신뢰도 높은 상태를 추정하는 방법이다. 대표적인 단순 모델인 complementary filter는 gyro의 빠른 예측과 accelerometer의 중력 기반 기울기를 가중합한다.</p>
+    <div class="formula">θ_est = α(θ_prev + ωΔt) + (1 − α)θ_acc</div>
+    <p>α가 클수록 gyro의 빠른 변화를 더 반영하고, 작을수록 accelerometer의 장기 기준을 더 반영한다. roll과 pitch는 중력으로 보정할 수 있지만, <strong>yaw의 절대 기준</strong>에는 magnetometer나 camera/vision 같은 추가 정보가 필요하다.</p>
+
+    <h3>8.6 실제 적용</h3>
+    <table>
+      <thead><tr><th>기능</th><th>주요 센서·처리</th><th>핵심 설계 포인트</th></tr></thead>
+      <tbody>
+        <tr><td class="term">스마트폰 화면 회전</td><td>accelerometer → gravity orientation → OS 판단 → display</td><td>threshold와 hysteresis, 시간 조건으로 흔들림에 따른 불필요한 화면 전환을 막는다.</td></tr>
+        <tr><td class="term">VR head tracking</td><td>IMU의 빠른 회전 추적 + camera visual tracking</td><td>camera가 장기 drift를 보정하고, motion-to-photon latency를 낮춰야 한다.</td></tr>
+        <tr><td class="term">드론 자세 안정화</td><td>IMU 기반 고속 자세 feedback</td><td>낮은 latency와 안정적인 fusion이 중요하다.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="integration" class="page-break">
+    <h2>9. 9/17 — 시스템 통합, 지연, 전력</h2>
+    <h3>9.1 Integration과 Sensor fusion</h3>
+    <p>좋은 sensor + 빠른 processor + 좋은 display를 단순히 모은다고 좋은 intelligent device가 되는 것은 아니다. 각 block의 data rate, latency, power, thermal constraint, 시간·좌표 기준이 서로 맞아야 한다.</p>
+    <table>
+      <thead><tr><th>개념</th><th>의미</th><th>예</th></tr></thead>
+      <tbody>
+        <tr><td class="term">Complementary information</td><td>서로 다른 센서가 서로 다른 장점을 제공</td><td>camera + IMU, PPG + IMU</td></tr>
+        <tr><td class="term">Redundancy</td><td>같은 상황을 여러 센서로 확인</td><td>vehicle의 camera + radar + LiDAR</td></tr>
+        <tr><td class="term">Time synchronization</td><td>timestamp와 sampling timing을 맞춤</td><td>시점이 다르면 fusion error가 생김</td></tr>
+        <tr><td class="term">Calibration</td><td>offset, scale factor, axis misalignment 보정</td><td>camera–IMU처럼 좌표계가 다른 센서는 extrinsic calibration도 필요</td></tr>
+      </tbody>
+    </table>
+
+    <h3>9.2 Latency와 Throughput</h3>
+    <p><strong>Latency</strong>는 input event가 발생한 뒤 system output이 반응할 때까지 걸리는 시간이다. real-time device는 부분 지연이 아니라 <strong>end-to-end latency</strong>를 봐야 한다.</p>
+    <div class="formula">End-to-end latency = acquisition + transfer + processing + rendering + display</div>
+    <p><strong>Throughput</strong>은 단위 시간에 얼마나 많은 data를 처리하는가다. throughput이 높아도 하나의 input이 결과로 나오기까지 늦을 수 있으므로 latency와 구분한다.</p>
+    <div class="flow avoid-break">
+      <div class="sensor">SENSOR<span>IMU + camera</span></div>
+      <div class="signal">TRACKING<span>pose estimation</span></div>
+      <div class="compute">RENDERING<span>new frame</span></div>
+      <div class="output">DISPLAY<span>photon output</span></div>
+    </div>
+    <p>AR/VR에서 머리 움직임과 화면 변화가 늦게 맞으면 몰입이 깨지고 불편감이 생길 수 있다. 따라서 sensor acquisition부터 display까지의 전체 지연이 중요하다.</p>
+
+    <h3>9.3 Memory와 data flow</h3>
+    <ul>
+      <li>register, cache, RAM, flash storage는 저장 목적과 속도가 다르다.</li>
+      <li>sensor data는 buffer에 저장된 뒤 처리될 수 있다.</li>
+      <li>camera와 display는 특히 큰 data bandwidth를 요구한다.</li>
+      <li>resolution과 frame rate가 증가하면 memory bandwidth와 power 요구가 커진다.</li>
+      <li>인텔리전스 디바이스에서는 data movement 자체가 성능·전력 비용이 될 수 있다.</li>
+    </ul>
+
+    <h3>9.4 Power architecture</h3>
+    <div class="formula">Battery → PMIC → processor / sensor / display 등 각 block에 필요한 전압 공급</div>
+    <ul>
+      <li><strong>PMIC</strong> = Power Management Integrated Circuit. 각 block에 맞는 전압을 공급·관리한다.</li>
+      <li>always-on sensor는 낮은 power가 특히 중요하다.</li>
+      <li>display brightness와 processor workload는 mobile device power에 큰 영향을 준다.</li>
+      <li><strong>DVFS</strong> = Dynamic Voltage and Frequency Scaling. sleep mode, duty cycling과 함께 소비전력을 줄이는 방법이다.</li>
+    </ul>
+
+    <h3>9.5 System-level trade-off</h3>
+    <table>
+      <thead><tr><th>원하는 것</th><th>대가 또는 함께 커지는 요구</th></tr></thead>
+      <tbody>
+        <tr><td>성능 향상</td><td>computation, bandwidth, power 증가 가능성</td></tr>
+        <tr><td>낮은 latency</td><td>더 빠른 sensing, processing, display 필요</td></tr>
+        <tr><td>작은 form factor</td><td>battery, thermal, optics 공간 제약</td></tr>
+        <tr><td>높은 accuracy</td><td>더 많은 sensor, calibration, computation 필요 가능성</td></tr>
+      </tbody>
+    </table>
+    <div class="chapter-summary"><strong>결론:</strong> 좋은 architecture는 최고 사양 부품의 조합이 아니라, application 목표와 constraint에 맞춘 균형이다.</div>
+  </section>
+
+  <section id="devices" class="page-break">
+    <h2>10. 10/8 미니 디자인 과제와 기기별 적용</h2>
+    <h3>10.1 기기별 신호 흐름 예시</h3>
+    <table>
+      <thead><tr><th>사례</th><th>신호 흐름</th><th>핵심 포인트</th></tr></thead>
+      <tbody>
+        <tr><td class="term">자동 밝기</td><td>ambient light sensor → processor가 목표 밝기 계산 → display driver → display</td><td>filtering, threshold, hysteresis를 이용해 밝기가 불안정하게 바뀌는 것을 줄인다.</td></tr>
+        <tr><td class="term">스마트폰 카메라</td><td>image sensor → ISP → NPU/app → OLED display</td><td>sensor 사양은 ISP·AI 인식 성능과 독립적이지 않다.</td></tr>
+        <tr><td class="term">웨어러블 always-on sensing</td><td>PPG/IMU → low-power hub → 필요 시 main processor → display/haptic</td><td>항상 켜진 sensing과 battery life의 균형이 핵심이다.</td></tr>
+        <tr><td class="term">자동차 sensor fusion</td><td>camera + radar + LiDAR → fusion → environment model → ADAS/HMI</td><td>camera는 semantic info, radar는 range/velocity, LiDAR는 3D geometry에 강점이 있다.</td></tr>
+        <tr><td class="term">AR/VR</td><td>camera·IMU·depth → tracking/AI → rendering → near-eye display</td><td>공간 이해, 정확한 tracking, 낮은 motion-to-photon latency가 필요하다.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>10.2 자동차 HMI</h3>
+    <ul>
+      <li><strong>Cluster</strong>: 차량 상태와 경고 정보.</li>
+      <li><strong>Center display</strong>: navigation, media, vehicle control.</li>
+      <li><strong>HUD</strong> = Head-Up Display: 운전자 시야 전방에 주요 정보를 중첩.</li>
+      <li>좋은 HMI는 정보량만 늘리는 것이 아니라, <strong>priority와 timing</strong>을 설계해야 한다. sensor confidence가 낮을 때 사용자에게 어떻게 표현할지도 시스템 설계 문제다.</li>
+    </ul>
+
+    <h3>10.3 AR/VR에서 센서와 display의 연결</h3>
+    <table>
+      <thead><tr><th>센서</th><th>측정 정보</th><th>XR 기능</th></tr></thead>
+      <tbody>
+        <tr><td class="term">IMU</td><td>acceleration / angular rate</td><td>head·controller tracking</td></tr>
+        <tr><td class="term">Camera</td><td>images / features</td><td>visual tracking, recognition</td></tr>
+        <tr><td class="term">Depth / LiDAR</td><td>distance / geometry</td><td>spatial mapping, occlusion</td></tr>
+        <tr><td class="term">Eye camera</td><td>eye features</td><td>gaze, foveated rendering</td></tr>
+        <tr><td class="term">Microphone</td><td>audio</td><td>voice, acoustic context</td></tr>
+        <tr><td class="term">Bio sensor</td><td>physiological signal</td><td>adaptive interface 가능성</td></tr>
+      </tbody>
+    </table>
+
+    <h3>10.4 핵심 용어 빠른 점검</h3>
+    <div class="compare avoid-break">
+      <div>
+        <h4>입력·신호</h4>
+        <ul class="checklist">
+          <li>Sensor / Transducer / Actuator</li>
+          <li>AFE / ADC / TIA</li>
+          <li>Analog / Digital / Sampling</li>
+          <li>Sensitivity / Range / SNR</li>
+          <li>Photodiode / CMOS / ISP</li>
+        </ul>
+      </div>
+      <div>
+        <h4>처리·시스템</h4>
+        <ul class="checklist">
+          <li>CPU / GPU / NPU / MCU / SoC</li>
+          <li>Latency / Throughput / Bandwidth</li>
+          <li>Calibration / Synchronization / Fusion</li>
+          <li>PMIC / DVFS / Memory data flow</li>
+          <li>HMI / HUD / Tracking / Rendering</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>10.5 스스로 답해 볼 질문</h3>
+    <ol>
+      <li>스마트폰이 귀에 가까워졌을 때 화면을 끄려면 어떤 센서가 필요하며, 무엇을 측정하는가?</li>
+      <li>계단을 몇 층 올랐는지 추정하려면 어떤 센서 조합이 적절한가? 각 센서가 제공하는 정보는 무엇인가?</li>
+      <li>운동 중 smartwatch의 heart rate 측정에서 PPG만 사용했을 때 생길 수 있는 문제는 무엇이며, IMU를 같이 쓰는 이유는 무엇인가?</li>
+      <li>VR headset에서 IMU만으로 장시간 위치를 추정하기 어려운 이유는 무엇인가?</li>
+      <li>camera, radar, LiDAR를 차량에 함께 쓰는 이유를 각 센서의 강점 관점에서 설명해 보자.</li>
+    </ol>
+
+    <div class="callout key"><strong>과목 전체 한 줄 요약:</strong> 인텔리전스 디바이스는 Sensor–Processing–Output이 연결된 HW system이며, 실제 성능은 단일 부품보다 신호 흐름, fusion, latency, power, calibration을 포함한 system-level integration으로 결정된다.</div>
+  </section>
+  <section id="presentations" class="page-break">
+    <h2>11. 학생 기사·연구 발표 정리</h2>
+    <p>각 주차의 앞부분에서 진행된 발표를 발표자 이름과 함께 정리했다. 시장·제품 관련 수치와 출시 일정은 <strong>발표 시점의 자료</strong>이므로, 본문에서는 변화하지 않는 기술 개념과 발표의 핵심 주장 중심으로 요약한다.</p>
+
+    <h3>9/15 · 스마트안경 시장 성장세</h3>
+    <div class="callout avoid-break">
+      <p><strong>발표자: Yuan Xiangjun</strong></p>
+      <ul>
+        <li>스마트안경은 일반 안경 form factor에 camera, microphone, speaker와 AI 기능을 결합한 일상 착용형 wearable로 제시되었다.</li>
+        <li>핵심 사용자 경험은 hands-free 정보 접근, 음성 기반 AI interaction, camera를 통한 장면·문자 인식, 실시간 번역이다.</li>
+        <li>발표는 Meta 계열 제품과 Samsung의 intelligent eyewear 진입 가능성을 중심으로, AI 안경이 wearable 시장의 새 경쟁 축이 될 수 있다고 보았다.</li>
+        <li>스마트링 사례를 함께 비교하며, wearable 경쟁이 단일 기기보다 건강·AI·form factor가 분화되는 방향으로 전개된다는 시사점을 제시했다.</li>
+      </ul>
+    </div>
+
+    <h3>9/17 · AR·VR 기기에 사용되는 Optical Lens</h3>
+    <div class="callout avoid-break">
+      <p><strong>발표자: 김아령</strong></p>
+      <ul>
+        <li>AR/VR headset의 무게와 두께는 display와 eye 사이의 광학계, 특히 lens와 mirror 구조의 영향을 크게 받는다.</li>
+        <li><strong>Fresnel</strong>은 곡면 렌즈를 단차 구조로 바꿔 두께를 줄이고, <strong>Pancake</strong>는 편광·반사를 이용해 광경로를 접는다.</li>
+        <li><strong>Birdbath</strong>는 beam splitter와 curved mirror를, <strong>Waveguide</strong>는 얇은 기판 내부의 total internal reflection을 이용한다.</li>
+        <li>네 방식 모두 소형화와 함께 brightness, optical efficiency, FOV, image quality 사이의 trade-off가 생긴다. 발표는 평면 나노구조로 phase를 제어하는 <strong>metalens</strong>를 대안으로 다루며 색수차와 양산성을 과제로 제시했다.</li>
+      </ul>
+    </div>
+
+    <h3>10/1 · Snapdragon Sound Elite Gen 2와 Intelligent Audio Wearable</h3>
+    <div class="callout avoid-break">
+      <p><strong>발표자: 김예진</strong></p>
+      <ul>
+        <li>발표는 이어버드를 단순 audio output 장치가 아니라 microphone·camera·sensor와 AI를 갖춘 intelligent wearable로 확장해 보았다.</li>
+        <li><strong>On-device AI</strong>는 기기 내부에서 빠르게 inference를 수행하고, 필요 시 cloud connectivity를 보조적으로 활용하는 구조다.</li>
+        <li>camera가 더해지면 voice-only AI보다 visual context까지 다루는 multimodal AI가 가능해진다.</li>
+        <li>핵심 제약은 low power, thermal management, privacy protection, small form factor다. 즉 AI capability만이 아니라 항상 착용 가능한 제품성도 중요하다.</li>
+      </ul>
+    </div>
+
+    <h3>10/6 · 인텔리전스 디바이스의 메모리 병목과 PIM</h3>
+    <div class="callout avoid-break">
+      <p><strong>발표자: 김재빈</strong></p>
+      <ul>
+        <li>processor의 연산 능력이 충분해도 memory가 data를 제때 공급하지 못하면 성능이 제한되는 <strong>memory-bound</strong> 문제가 생긴다.</li>
+        <li>데이터를 memory에서 processor로 옮기는 과정은 latency와 energy를 만든다. AI workload에서는 이 data movement가 큰 비용이 될 수 있다.</li>
+        <li><strong>PIM = Processing-In-Memory</strong>은 data가 저장된 memory 내부 또는 가까운 곳에서 일부 연산을 수행해 외부 데이터 이동을 줄이는 접근이다.</li>
+        <li>발표는 HBM-PIM 같은 구현을 예로 들며, memory-intensive vector 연산에는 유리할 수 있지만 die area, power/thermal, programming model과 system integration을 함께 고려해야 한다고 정리했다.</li>
+      </ul>
+    </div>
+
+    <h3>10/8 · 초음파 손목밴드를 이용한 연속 손동작 추적</h3>
+    <div class="callout avoid-break">
+      <p><strong>발표자: 김정원</strong></p>
+      <ul>
+        <li>camera 기반 hand tracking은 가림과 시야 조건의 영향을 받고, glove나 EMG 방식은 착용성과 신호 품질 제약이 있을 수 있다.</li>
+        <li>발표의 wristband는 초음파로 손목 내부 조직의 변화 이미지를 얻고, AI가 그 패턴으로 손가락과 손바닥의 자세를 추정하는 접근이다.</li>
+        <li>측정은 ultrasound, 자세 추정은 AI가 담당하며, 다수의 자유도를 연속적인 control value로 추정해 robot hand와 virtual object 조작에 연결한다.</li>
+        <li>실사용을 위해서는 사용자별 model adaptation, 다양한 동작 data, 소형화·전력·지연 개선, 외부 computing 의존성 검토가 과제로 제시되었다.</li>
+      </ul>
+    </div>
+
+    <h3>10/13 · MoS₂ 기반 Memtransistor와 Neuromorphic Computing</h3>
+    <div class="callout avoid-break">
+      <p><strong>발표자: 김지훈</strong></p>
+      <ul>
+        <li><strong>MoS₂</strong>(molybdenum disulfide)는 매우 얇은 2D semiconductor channel로, memtransistor는 transistor 동작과 resistance state memory를 함께 활용하는 소자다.</li>
+        <li>발표는 선택적 산화 공정으로 sulfur vacancy와 금속–반도체 접합의 <strong>Schottky barrier</strong> 특성을 조절해 resistance switching을 구현하는 구조를 설명했다.</li>
+        <li><strong>HRS/LRS</strong>(high/low resistance state)와 여러 conductance level은 biological synapse의 가중치처럼 사용할 수 있어 neuromorphic hardware에 연결된다.</li>
+        <li>배열 기반 hardware ANN과 image recognition 가능성을 소개했으며, 실제 대규모 적용에는 switching uniformity, scalability, long-term reliability, 주변 회로 통합과 energy 평가가 중요하다고 정리했다.</li>
+      </ul>
+    </div>
+
+    <div class="chapter-summary"><strong>발표 자료를 관통하는 주제:</strong> sensing과 display의 발전은 더 많은 data·연산·전력을 요구한다. 따라서 intelligent device의 핵심은 개별 소자 성능만이 아니라, form factor, latency, memory movement, power, privacy, manufacturing까지 포함한 system-level trade-off를 설계하는 데 있다.</div>
+  </section>
+</main>
+</body>
+</html>
